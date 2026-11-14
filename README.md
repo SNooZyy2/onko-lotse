@@ -40,7 +40,9 @@ server.js            Express + Anthropic SDK, Streaming (SSE), Websuche, Eingabe
 skill/SKILL.md       der Skill (System-Prompt)
 public/index.html    Startseite + Chat
 public/app.js        Chat-Logik im Browser
-public/style.css     Gestaltung
+public/style.css     Gestaltung (Hallmark, Thema Atelier)
+public/tokens.css, public/base.css   generiert vom Hallmark-Scaffold, nicht von Hand ändern
+public/fonts/, public/vendor/        Schriften, marked und DOMPurify, selbst gehostet
 public/datenschutz.html, public/impressum.html   Vorlagen, müssen ausgefüllt werden
 ```
 
@@ -50,5 +52,4 @@ public/datenschutz.html, public/impressum.html   Vorlagen, müssen ausgefüllt w
 2. **Auftragsverarbeitung mit Anthropic** (DPA) und Drittlandübermittlung prüfen. Es werden Gesundheitsdaten verarbeitet.
 3. **Medizinprodukte-Abgrenzung (MDR):** Software, die individuelle Gesundheitsdaten auswertet, kann als Medizinprodukt gelten. Das Angebot ist auf Information und Vorbereitung ausgelegt, keine Diagnose und keine Therapiewahl. Die Einstufung sollte trotzdem fachlich geprüft werden.
 4. **Fachliche Prüfung** des Skills (Notfall-Triage, Sozialrecht) durch Onkologie bzw. Sozialdienst.
-5. Optional `marked` und `DOMPurify` selbst hosten statt über jsDelivr laden.
-6. Kosten im Blick behalten: hochgeladene PDFs werden bei jeder Nachricht erneut mitgeschickt. Bei Bedarf Modell, `MAX_TOKENS` und `RATE_LIMIT` anpassen.
+5. Kosten im Blick behalten: hochgeladene PDFs werden bei jeder Nachricht erneut mitgeschickt. Bei Bedarf Modell, `MAX_TOKENS` und `RATE_LIMIT` anpassen.

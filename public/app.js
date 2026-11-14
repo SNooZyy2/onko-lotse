@@ -3,12 +3,19 @@
 
 const $ = (id) => document.getElementById(id);
 const state = { history: [], pending: [], busy: false, accessCode: '' };
-const MAX_FILE = 10 * 1024 * 1024;
+// Grenzen kommen vom Server (/api/config); dies sind nur Ersatzwerte, falls die Abfrage scheitert.
+let limits = {
+  maxFilesPerMessage: 5,
+  maxAttachmentBytes: 10 * 1024 * 1024,
+  maxAttachmentB64Total: 24 * 1024 * 1024,
+  allowedMedia: ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf']
+};
 
 // ---------- Einwilligung & Konfiguration ----------
 let accessRequired = false;
 fetch('/api/config').then(r => r.json()).then(c => {
   accessRequired = c.accessCodeRequired;
+  if (c.limits) limits = { ...limits, ...c.limits };
   $('accessWrap').hidden = !accessRequired;
 }).catch(() => {});
 
@@ -20,6 +27,7 @@ $('consentBtn').addEventListener('click', () => {
   }
   $('consent').hidden = true;
   $('chat').hidden = false;
+  $('lotseActions').hidden = false;
   $('input').focus();
 });
 
@@ -52,16 +60,37 @@ function showUser(text, files) {
   if (files.length) {
     const f = document.createElement('div');
     f.className = 'files';
-    f.textContent = '📎 ' + files.map(x => x.name).join(', ');
+    f.textContent = 'Angehängt: ' + files.map(x => x.name).join(', ');
     el.appendChild(f);
   }
 }
 
 // ---------- Anhänge ----------
+const b64Size = (bytes) => Math.ceil(bytes / 3) * 4;
+const pendingB64 = () => state.pending.reduce((n, f) => n + f.data.length, 0);
+
+function composerNote(text) {
+  const n = $('composerNote');
+  n.textContent = text || '';
+  n.hidden = !text;
+}
+
 $('fileInput').addEventListener('change', async (e) => {
+  const problems = [];
   for (const file of e.target.files) {
-    if (file.size > MAX_FILE) { alert(`${file.name} ist größer als 10 MB.`); continue; }
-    if (state.pending.length >= 5) { alert('Höchstens 5 Dateien pro Nachricht.'); break; }
+    if (!limits.allowedMedia.includes(file.type)) {
+      problems.push(`„${file.name}“ hat ein Format, das nicht unterstützt wird. Möglich sind PDF, JPEG, PNG, WebP und GIF.`);
+      continue;
+    }
+    if (file.size > limits.maxAttachmentBytes) { problems.push(`„${file.name}“ ist größer als 10 MB.`); continue; }
+    if (state.pending.length >= limits.maxFilesPerMessage) {
+      problems.push(`Höchstens ${limits.maxFilesPerMessage} Dateien pro Nachricht.`);
+      break;
+    }
+    if (pendingB64() + b64Size(file.size) > limits.maxAttachmentB64Total) {
+      problems.push(`„${file.name}“ passt nicht mehr in diese Nachricht. Schicken Sie die Datei bitte mit der nächsten.`);
+      continue;
+    }
     const data = await new Promise((res, rej) => {
       const r = new FileReader();
       r.onload = () => res(String(r.result).split(',')[1]);
@@ -71,8 +100,38 @@ $('fileInput').addEventListener('change', async (e) => {
     state.pending.push({ name: file.name, mediaType: file.type, data });
   }
   e.target.value = '';
+  composerNote(problems.join(' '));
   renderChips();
 });
+
+// Anhänge reisen bei jeder Nachricht mit. Passen sie nicht mehr ins Budget, fallen die ältesten heraus,
+// dauerhaft (so bleibt der Verlauf für den Prompt-Cache stabil). Gibt die Namen der neu herausgefallenen zurück.
+function applyAttachmentBudget() {
+  let used = 0;
+  const dropped = [];
+  for (let i = state.history.length - 1; i >= 0; i--) {
+    for (const a of state.history[i].attachments || []) {
+      if (a.omitted) continue;
+      if (used + a.data.length <= limits.maxAttachmentB64Total) { used += a.data.length; continue; }
+      a.omitted = true;
+      a.data = null;
+      dropped.push(a.name);
+    }
+  }
+  return dropped.reverse();
+}
+
+function payload() {
+  return state.history.map(m => ({
+    role: m.role,
+    text: m.text,
+    ...(m.attachments ? {
+      attachments: m.attachments.map(a => a.omitted
+        ? { name: a.name, mediaType: a.mediaType, omitted: true }
+        : { name: a.name, mediaType: a.mediaType, data: a.data })
+    } : {})
+  }));
+}
 function renderChips() {
   const list = $('attachList');
   list.innerHTML = '';
@@ -102,6 +161,7 @@ async function send() {
   const text = $('input').value.trim();
   if (state.busy || (!text && !state.pending.length)) return;
   const files = state.pending.splice(0);
+  composerNote('');
   renderChips();
   $('input').value = '';
   $('starters').hidden = true;
@@ -109,6 +169,11 @@ async function send() {
   const userMsg = { role: 'user', text: text || 'Bitte sieh dir die angehängten Unterlagen an.', attachments: files };
   state.history.push(userMsg);
   showUser(userMsg.text, files);
+  const dropped = applyAttachmentBudget();
+  if (dropped.length) {
+    const n = addBubble('note');
+    n.textContent = `Ältere Unterlagen werden ab jetzt nicht mehr mitgeschickt, weil das Gespräch sonst zu groß wird: ${dropped.join(', ')}. Der Lotse kennt sie aus dem bisherigen Gespräch. Wenn es auf Details daraus ankommt, hängen Sie die Datei bitte erneut an.`;
+  }
   setBusy(true);
 
   const bubble = addBubble('assistant');
@@ -121,6 +186,8 @@ async function send() {
 
   let answer = '';
   let sources = [];
+  let finished = false;
+  let notice = '';
   let frame = 0;
   const paint = () => { frame = 0; body.innerHTML = renderMarkdown(answer); scrollDown(); };
 
@@ -128,7 +195,7 @@ async function send() {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(state.accessCode ? { 'x-access-code': state.accessCode } : {}) },
-      body: JSON.stringify({ messages: state.history })
+      body: JSON.stringify({ messages: payload() })
     });
     if (!res.ok || !res.body) {
       const err = await res.json().catch(() => ({}));
@@ -148,27 +215,45 @@ async function send() {
         const data = JSON.parse(/^data: (.*)$/m.exec(raw)?.[1] || '{}');
         if (ev === 'text') { answer += data.text; status.textContent = ''; if (!frame) frame = requestAnimationFrame(paint); }
         else if (ev === 'status') status.textContent = data.text;
+        else if (ev === 'notice') notice = data.text;
         else if (ev === 'sources') sources = data;
+        else if (ev === 'done') finished = true;
         else if (ev === 'error') throw new Error(data.message);
       }
     }
   } catch (err) {
     status.textContent = '';
     if (!answer) {
+      // Nichts angekommen: Nachricht samt Anhängen zurück in das Eingabefeld, damit nichts verloren geht.
       bubble.remove();
       state.history.pop();
       const e = addBubble('error');
       e.textContent = err.message || 'Es ist ein Fehler aufgetreten.';
-      $('input').value = userMsg.text;
+      $('input').value = text;
+      state.pending = files.filter(f => !f.omitted);
+      renderChips();
       setBusy(false);
       return;
     }
+    if (!notice) notice = `${err.message || 'Die Verbindung wurde unterbrochen.'} Die Antwort oben ist deshalb unvollständig.`;
   }
+  // Stream endete ohne "done": Antwort ist abgeschnitten, auch wenn kein Fehler-Event kam.
+  const interrupted = !finished;
+  if (interrupted && !notice) notice = 'Die Verbindung wurde unterbrochen. Die Antwort oben ist deshalb unvollständig. Bitte stellen Sie die Frage noch einmal.';
 
   if (frame) cancelAnimationFrame(frame);
   paint();
   body.classList.remove('typing');
   status.textContent = '';
+  // Ein Brief bekommt dieselben gesetzten Linien wie die Beispielkarte auf der Startseite.
+  if (/^#\s*Brief/m.test(answer)) bubble.classList.add('has-brief');
+  if (notice) {
+    const n = document.createElement('p');
+    n.className = interrupted ? 'notice-line interrupted' : 'notice-line';
+    n.setAttribute('role', 'status');
+    n.textContent = notice;
+    bubble.appendChild(n);
+  }
   if (sources.length) {
     const s = document.createElement('div');
     s.className = 'sources';
@@ -182,7 +267,8 @@ async function send() {
     }
     bubble.appendChild(s);
   }
-  state.history.push({ role: 'assistant', text: answer || '(keine Antwort)' });
+  // Das Modell soll in der nächsten Runde wissen, dass seine Antwort abgeschnitten war.
+  state.history.push({ role: 'assistant', text: (answer || '(keine Antwort)') + (interrupted ? '\n\n[Antwort unterbrochen]' : '') });
   setBusy(false);
   scrollDown();
 }
