@@ -2,3 +2,5 @@ node_modules/
 .env
 .claude/worktrees/
 node_modules
+test-results/
+playwright-report/

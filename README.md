@@ -28,6 +28,17 @@ docker build -t onko-lotse .
 docker run -p 3000:3000 --env-file .env onko-lotse
 ```
 
+## Testen
+
+```bash
+npx playwright install chromium   # einmalig
+npm run test:e2e
+```
+
+Die Tests in `tests/e2e/` starten den echten Server gegen einen Nachbau der Anthropic-API.
+Sie brauchen keinen API-Key und kosten nichts; eine lokale `.env` wird dabei überstimmt.
+Auf GitHub laufen sie bei jedem Pull Request.
+
 **Websuche:** Sie muss in der Claude Console für die Organisation freigeschaltet sein. Sonst `WEB_SEARCH=off` setzen.
 
 **OpenRouter statt Anthropic direkt:** `OPENROUTER_API_KEY` setzen, dann läuft jede Anfrage über die Anthropic-kompatible Messages-API von OpenRouter.

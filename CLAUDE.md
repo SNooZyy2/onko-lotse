@@ -15,10 +15,14 @@ cp .env.example .env   # set ANTHROPIC_API_KEY or OPENROUTER_API_KEY (server exi
 npm install
 npm start              # http://localhost:3000
 npm run dev            # node --watch, restarts on server.js changes
+npm run test:e2e       # Playwright E2E against a mock of the Anthropic API (no key, no cost)
 docker build -t onko-lotse . && docker run -p 3000:3000 --env-file .env onko-lotse
 ```
 
-There is no build step, no bundler, no test suite and no linter.
+There is no build step, no bundler and no linter.
+E2E tests live in `tests/e2e/`: the config starts `mock-anthropic.mjs` (port 4310) and `server.js` (port 3310) with env that overrides a local `.env`, so they never reach a real provider.
+The mock is steered by keywords in the last user message (`MOCK_OVERVIEW`, `MOCK_MIDERROR`, `MOCK_EARLYERROR`) and exposes what it received at `GET /_log`.
+The `E2E` workflow runs the suite on every PR; reproduce a bug there first, as a failing test, before fixing it.
 Node >= 20, ESM (`"type": "module"`).
 Changes to `skill/SKILL.md` are read once at startup, so restart the server after editing it (`npm run dev` only watches `server.js`).
 If web search is not enabled for the Anthropic org, set `WEB_SEARCH=off`.
