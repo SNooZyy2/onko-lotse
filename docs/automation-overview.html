@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VisionHub — Dev-Automation & Agent-Execution Overview</title>
+<style>
+  :root{
+    --bg:#f5f6fb; --panel:#ffffff; --ink:#1c2230; --muted:#5b6577; --line:#e6e8f0;
+    --plan:#6366f1; --tree:#0d9488; --pipe:#a855f7; --safe:#f59e0b; --mid:#f97316;
+    --ok:#10b981; --man:#2563eb; --auto:#0d9488; --human:#ef4444; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px}
+  a{color:inherit}
+  code,kbd{font-family:var(--mono);font-size:.86em;background:#eef0f7;border:1px solid var(--line);border-radius:5px;padding:.06em .4em;white-space:nowrap}
+  pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#0f1322;color:#e7ecff;border-radius:10px;padding:14px 16px;overflow:auto;margin:.6rem 0}
+  pre code{background:none;border:none;color:inherit;padding:0;white-space:pre}
+  h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+  /* header */
+  header.hero{background:linear-gradient(135deg,#1e1b4b 0%,#3730a3 45%,#6d28d9 100%);color:#fff;padding:48px 24px 40px}
+  .hero-wrap{max-width:1120px;margin:0 auto}
+  .hero h1{font-size:30px;margin:0 0 8px}
+  .hero p{margin:0;max-width:760px;color:#d9d6ff;font-size:15.5px}
+  .hero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:12.5px}
+  /* sticky nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .inner{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+  nav.toc a{color:var(--muted);text-decoration:none;padding:3px 4px;border-radius:6px;font-weight:500}
+  nav.toc a:hover{color:var(--ink);background:#eef0f7}
+  /* layout */
+  main{max-width:1120px;margin:0 auto;padding:34px 24px 80px}
+  section{margin:40px 0;scroll-margin-top:58px}
+  section>h2{font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .lede{color:var(--muted);margin:.2rem 0 1.2rem;max-width:840px}
+  .tag{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+  /* badges */
+  .b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;vertical-align:middle}
+  .b.auto{background:#d1faf2;color:#0f766e;border-color:#99e6d8}
+  .b.man{background:#dbe7ff;color:#1d4ed8;border-color:#b6cdff}
+  .b.ok{background:#d6f7e6;color:#047857;border-color:#9fe9c2}
+  .b.mid{background:#ffeccf;color:#b45309;border-color:#fcd9a3}
+  .b.human{background:#ffe0e0;color:#b91c1c;border-color:#f7bcbc}
+  .b.sens{background:#fde2e2;color:#9b1c1c;border-color:#f3b4b4}
+  /* cards */
+  .grid{display:grid;gap:16px}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:880px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);border-top:3px solid var(--line)}
+  .card.plan{border-top-color:var(--plan)} .card.tree{border-top-color:var(--tree)}
+  .card.pipe{border-top-color:var(--pipe)} .card.safe{border-top-color:var(--safe)} .card.mid{border-top-color:var(--mid)}
+  .card h3{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h3 .ix{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .card p{margin:.4rem 0;color:#39414f}
+  .card .small,.small{font-size:13px;color:var(--muted)}
+  ul.tight{margin:.4rem 0;padding-left:1.1rem} ul.tight li{margin:.2rem 0}
+  .kv{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f2f8;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:#4a5366}
+  tr:last-child td{border-bottom:none}
+  td code{white-space:normal}
+  /* flow diagram */
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;overflow:hidden}
+  .step{display:flex;gap:14px;align-items:stretch}
+  .step .rail{flex:0 0 36px;display:flex;flex-direction:column;align-items:center}
+  .step .dot{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .step .ln{width:2px;flex:1;background:linear-gradient(#cdd2e4,#cdd2e4);margin:4px 0}
+  .step:last-child .ln{display:none}
+  .step .body{padding-bottom:18px;flex:1}
+  .step .body h4{margin:2px 0 3px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .step .body p{margin:.25rem 0;color:#39414f;font-size:13.7px}
+  .safebar{margin-top:8px;border-top:2px dashed #f0c977;background:linear-gradient(#fffaf0,#fff7e8);border-radius:12px;padding:14px 18px}
+  .safebar h4{margin:0 0 6px;font-size:13.5px;color:#92400e;text-transform:uppercase;letter-spacing:.03em}
+  .safebar .row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:1px solid #f0d9a8;border-radius:8px;padding:5px 10px;font-size:12.5px;color:#7c4a05}
+  .chip b{color:#92400e}
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px}
+  .legend .li{display:flex;align-items:center;gap:7px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:.5rem 0;box-shadow:var(--shadow)}
+  details>summary{cursor:pointer;padding:11px 2px;font-weight:600;font-size:13.5px;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸ ";color:var(--muted)}
+  details[open]>summary::before{content:"▾ "}
+  details .dc{padding:0 0 12px;font-size:13.5px;color:#39414f}
+  .note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:.6rem 0}
+  footer{max-width:1120px;margin:0 auto;padding:24px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+  .twoaxis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:880px){.twoaxis{grid-template-columns:1fr}}
+  .pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:.3rem 0}
+  .timeline{font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+  .timeline .t{display:grid;grid-template-columns:92px 64px 1fr;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line)}
+  .timeline .t:last-child{border-bottom:none}
+  .timeline .t:nth-child(odd){background:#fafbff}
+  .timeline .d{color:var(--muted)} .timeline .h{color:var(--pipe)}
+  .anchorh{color:var(--muted);text-decoration:none;font-weight:400;font-size:14px;opacity:0;margin-left:6px}
+  section:hover .anchorh{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-wrap">
+    <h1>VisionHub — Dev-Automation &amp; Agent-Execution Toolchain</h1>
+    <p>Everything we built since Thursday 25 Jun to plan work as docs, run AI agents in parallel git worktrees, and land their PRs safely. This page maps what exists, what runs <b>automatically</b> vs what you <b>invoke</b>, what's <b>shipped</b> vs <b>mid-flight</b>, and exactly how to use each piece.</p>
+    <div class="meta">
+      <span>📅 Snapshot 2026-06-29</span>
+      <span>⎇ 24 commits since 2026-06-25</span>
+      <span>🪝 4 automatic hooks</span>
+      <span>⌨ 3 shell cmds · 3 plan:* scripts</span>
+      <span>🤖 3 skills + 1 executor agent</span>
+      <span>📚 4 runbooks</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#map">① The map</a>
+    <a href="#automan">② Auto vs manual</a>
+    <a href="#planning">③ Planning system</a>
+    <a href="#worktrees">④ Worktrees &amp; safety</a>
+    <a href="#pipelines">⑤ Agent pipelines</a>
+    <a href="#safety">⑥ The safety net</a>
+    <a href="#cheatsheet">⑦ Cheat-sheet</a>
+    <a href="#midflight">⑧ Mid-flight</a>
+    <a href="#timeline">⑨ Commits</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="legend" style="margin-top:6px">
+    <div class="li"><span class="b auto">Automatic</span> fires on its own (hook / CI / commit)</div>
+    <div class="li"><span class="b man">Manual</span> you run or invoke it</div>
+    <div class="li"><span class="b ok">Shipped</span> working on main</div>
+    <div class="li"><span class="b mid">Mid-flight</span> partially built</div>
+    <div class="li"><span class="b human">Human-blocked</span> waiting on a person</div>
+  </div>
+
+  <!-- ===================== THE MAP ===================== -->
+  <section id="map">
+    <h2><span class="tag" style="background:var(--pipe)"></span>① The map — how it all interconnects <a class="anchorh" href="#map">#</a></h2>
+    <p class="lede">One ticket's journey from a Markdown spec to a merged PR. The numbered spine is the <b>happy path</b>; the dashed amber band underneath is the <b>always-on safety net</b> that protects every step without being invoked.</p>
+
+    <div class="flow">
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--plan)">1</div><div class="ln"></div></div>
+        <div class="body">
+          <h4>Plan it as a ticket <span class="b man">Manual</span> <span class="tag" style="background:var(--plan)"></span></h4>
+          <p>A feature is a folder under <code>docs/open/&lt;feature&gt;/</code>; each ticket is <code>NN-slug.md</code> — YAML frontmatter (<code>status</code>, <code>type</code>, <code>blocked_by</code>, <code>branch</code>) plus a prose spec with a <b>Files in scope</b> table and AI/Human acceptance criteria. Pick an execution mode: <b>merge-gated</b> (default), <b>stacked</b>, or <b>wave</b>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--plan)">2</div><div class="ln"></div></div>
+        <div class="body">
+          <h4>Gate it for a wave <span class="b man">Manual</span></h4>
+          <p><code>npm run plan:overlap -- &lt;feature&gt;</code> proves the candidate tickets touch <b>disjoint files</b>. Only <code>open</code> · unblocked · <code>type:&nbsp;AFK</code> · <b>wave-eligible</b> tickets qualify; <b>max 3</b> at once. Eligibility is <i>derived</i> from the ticket's class by the effective review policy (<code>reviewPolicy</code> in <code>.claude/automation.config.json</code> plus <code>docs/_conventions/review-policy.md</code>) — this page keeps no second list of what disqualifies one. The orchestrator then <b>unions Files-in-scope across all in-flight features</b> by hand, because <code>plan:overlap</code> only compares within one feature.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--pipe)">3</div><div class="ln"></div></div>
+        <div class="body">
+          <h4><code>/orchestrate-wave</code> dispatches executors <span class="b man">Manual</span> <span class="tag" style="background:var(--pipe)"></span></h4>
+          <p>The conversational orchestrator <b>you</b> talk to. It never writes code — it gates, then launches up to 3 <code>ticket-executor</code> agents, each in its own worktree, one per ticket id.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--pipe)">4</div><div class="ln"></div></div>
+        <div class="body">
+          <h4><code>ticket-executor</code> runs the handed-down mode <span class="b auto">Auto inside the wave</span></h4>
+          <p>One agent, one ticket, one frozen worktree. The wave already read the ticket for its gate, so it <b>decides the mode and states it in the dispatch prompt</b> along with the ticket text — the executor runs it instead of re-deriving it. The axis is the <b>shape of the unit of work</b> — whether the change has runtime behavior — and never its importance or its class:</p>
+          <ul class="tight small">
+            <li><b>No runtime behavior, real substance</b> → loads <code>/direct-ticket</code>, single review pass — implement + 1 reviewer, plus whatever the class's floor arms (prose, docs, skills, agent definitions, consequential config, a mechanical refactor)</li>
+            <li><b>No runtime behavior, unmistakably trivial</b> → loads <code>/direct-ticket</code>, lightweight, only on an empty floor — implement, scaled gate, PR (a typo, a flag, a version bump)</li>
+            <li><b>One code ticket with real runtime behavior</b> → loads <code>/lean-ticket</code>, whatever the review policy classifies it as</li>
+          </ul>
+          <p class="small">The class the wave derived travels down <i>beside</i> the mode as <b>advice</b>, not as a route: the loaded skill, <code>/direct-ticket</code> or <code>/lean-ticket</code>, takes it in its optional class slot in every mode, re-derives it independently, and the more sensitive of the two wins. What the class decides is the <b>floor</b> armed inside that run — never which skill is loaded. <code>/direct-ticket</code> classifies and arms that floor too, at 0–2 agents per the floor; the floor mapping is defined once in <code>skills/lean-ticket/SKILL.md</code> and the classes in <code>docs/_conventions/review-policy.md</code>. A wave dispatches one ticket per executor, so the multi-ticket shape (<code>/execute-tickets</code>) never appears here.</p>
+          <p class="small">Each is a <b>Skill</b> call: it loads that skill's instructions into the executor's own context and starts no new agent.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--pipe)">5</div><div class="ln"></div></div>
+        <div class="body">
+          <h4>The loaded executor skill runs the spine <span class="b auto">Automatic</span></h4>
+          <p>Whichever skill the executor loaded now orchestrates the ticket (it never edits code itself, except on the <code>/direct-ticket</code> modes where there is no runtime logic for a specialist to get right). A code ticket runs the <b>spine</b> — implement with tests in one dispatch, one independent adversarial review of the diff, the gate run once by the orchestrator, then commit + <code>open→done</code> bookkeeping and one PR it never merges — with that ticket's class <b>floor</b> armed around it, plus any catalog station a named risk justified. The spine, the floor mapping and the catalog are defined once in <code>skills/lean-ticket/SKILL.md</code>; every other surface, including this page, cites them.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--ok)">6</div><div class="ln"></div></div>
+        <div class="body">
+          <h4>Exactly one PR — never self-merged <span class="b auto">Automatic</span></h4>
+          <p>Every mode ends at one branch + one PR with the AI/Human validation split. <b>An execution run never merges its own PR.</b></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--ok)">7</div><div class="ln"></div></div>
+        <div class="body">
+          <h4>Land under freeze-main <span class="b man">Human decides</span></h4>
+          <p><code>gh pr merge --squash</code> the moment a PR is green — <b>remote-only</b>, so live worktrees never see <code>main</code> shift. Never <code>git pull</code> local <code>main</code> mid-wave. Optionally hand a whole wave to <code>/merge-coordinator</code> to validate it together on an <code>integration/&lt;feature&gt;</code> branch first.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="dot" style="background:var(--tree)">8</div></div>
+        <div class="body">
+          <h4>Recycle the worktree <span class="b man">Manual</span> <span class="tag" style="background:var(--tree)"></span></h4>
+          <p><code>worktree remove → branch -D → push origin --delete → worktree prune</code>. Then <code>plan:status</code> regenerates the dashboards (and the pre-commit hook does it for you on commit). Refresh local <code>main</code> only <b>after</b> the wave drains.</p>
+        </div>
+      </div>
+
+      <div class="safebar">
+        <h4>⛨ Always-on safety net — runs under every step, never invoked</h4>
+        <div class="row">
+          <div class="chip"><b>node_modules symlink</b> · SessionStart, worktree only</div>
+          <div class="chip"><b>worktree lock</b> · acquire/release, crash-safe</div>
+          <div class="chip"><b>guard-worktree-main</b> · blocks fetch/pull/rebase/merge-main in worktrees</div>
+          <div class="chip"><b>guard-locked-git</b> · denies mutating git under a foreign live lock</div>
+          <div class="chip"><b>pre-commit regen</b> · dashboards re-generated &amp; re-staged</div>
+          <div class="chip"><b>CI planning gate</b> · stale tables fail the PR</div>
+          <div class="chip"><b>statusline</b> · "secured? landed?" every prompt</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">Nesting depth — <code>wave → executor → the executor skill it loads → sub-subagents</code> — was a real risk; a smoke test on 2026-06-29 returned marker <code>NESTED_OK_42</code> with no depth-limit or allowlist block, so the chain is confirmed working (gotchas #8).</p>
+  </section>
+
+  <!-- ===================== AUTO VS MANUAL ===================== -->
+  <section id="automan">
+    <h2><span class="tag" style="background:var(--safe)"></span>② What's automatic vs what you do <a class="anchorh" href="#automan">#</a></h2>
+    <p class="lede">The single most useful split: the left column happens <b>to</b> you (hooks, commit, CI); the right column is what <b>you</b> type or invoke.</p>
+    <div class="grid c2">
+      <div class="card safe">
+        <h3><span class="b auto">Automatic</span> &nbsp;fires on its own</h3>
+        <ul class="tight">
+          <li><b>node_modules symlink</b> — <code>SessionStart</code>, linked worktree only</li>
+          <li><b>Worktree lock</b> acquire/reclaim/release — <code>SessionStart</code> + <code>SessionEnd</code></li>
+          <li><b>guard-worktree-main.sh</b> — <code>PreToolUse(Bash)</code>, blocks ref-moving git in worktrees</li>
+          <li><b>guard-locked-git.mjs</b> — <code>PreToolUse(Bash)</code>, denies mutating git under a foreign live lock</li>
+          <li><b>Dashboard regen</b> — pre-commit <code>lint-staged</code> on any <code>docs/{open,done}/**/*.md</code></li>
+          <li><b>Planning <code>--check</code> gate</b> — CI <code>planning.yml</code>, fails stale tables/invalid frontmatter</li>
+          <li><b>supabase-stop reminder</b> — <code>Stop</code> hook</li>
+          <li><b>Two-axis statusline</b> — every prompt (global config)</li>
+          <li>Inside a run: the executor's whole <b>spine + armed stations</b> &amp; the <b>3-shape</b> executor decision</li>
+        </ul>
+      </div>
+      <div class="card plan">
+        <h3><span class="b man">Manual</span> &nbsp;you run / invoke it</h3>
+        <ul class="tight">
+          <li><b>Worktree lifecycle</b> — <code>cw &lt;name&gt;</code>, <code>cw ls</code>, <code>cwrm &lt;name&gt;</code>, <code>wts</code></li>
+          <li><b>Planning</b> — <code>npm run plan:status</code> (+ <code>-- --check</code>), <code>plan:overlap -- &lt;feature&gt;</code>, <code>plan:links</code>, <code>plan:sync</code></li>
+          <li><b>Skills</b> — <code>/orchestrate-wave</code>, <code>/execute-tickets</code>, <code>/merge-coordinator</code></li>
+          <li><b>Agent</b> — dispatch <code>ticket-executor</code> (Agent tool, <code>isolation:&nbsp;worktree</code>)</li>
+          <li><b>Landing</b> — <code>gh pr merge --squash</code> (the human owns the merge decision)</li>
+          <li><b>Recycle</b> — the 4-step remove/branch-D/push-delete/prune sequence</li>
+          <li><b>Refresh main</b> — only from the main checkout, after a wave drains</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLANNING ===================== -->
+  <section id="planning">
+    <h2><span class="tag" style="background:var(--plan)"></span>③ Layer 1 — the planning-convention system <span class="b ok">Shipped</span> <a class="anchorh" href="#planning">#</a></h2>
+    <p class="lede">A docs-as-source-of-truth ticket tracker living entirely in <code>docs/</code>. A single zero-dependency generator validates the convention and regenerates every dashboard, enforced at three layers (manual · pre-commit · CI). GitHub Issues / Asana are optional downstream mirrors — never the source of truth.</p>
+
+    <div class="grid c2">
+      <div class="card plan">
+        <h3>The ticket model</h3>
+        <p class="small"><b>Lifecycle is the top folder</b> — <code>docs/open/</code> is the live working set, <code>docs/done/</code> the archive. Per-ticket <code>status</code> lives in <b>frontmatter only</b> — no per-ticket folder move; the <b>whole item</b> moves <code>open/ → done/</code> once every ticket in it is terminal. Grouping is optional: a subdirectory is a <b>feature</b> of numbered tickets, a loose <code>*.md</code> a <b>standalone item</b>.</p>
+<pre><code>docs/
+  open/                 live working set
+    &lt;feature&gt;/         feature — NN-slug.md tickets + README
+    &lt;loose&gt;.md         standalone item — no ticket number
+  done/                 archive — whole items, all tickets terminal</code></pre>
+        <table style="box-shadow:none;margin-top:6px">
+          <tr><th>status</th><th>Terminal?</th><th>Meaning</th></tr>
+          <tr><td><code>open</code></td><td>no</td><td>not started</td></tr>
+          <tr><td><code>in-progress</code></td><td>no</td><td>being worked</td></tr>
+          <tr><td><code>blocked</code></td><td>no</td><td>waiting (needs non-empty <code>blocked_by</code>)</td></tr>
+          <tr><td><code>done</code></td><td>yes</td><td>completed / merged</td></tr>
+          <tr><td><code>dropped</code></td><td>yes</td><td>wontfix / superseded</td></tr>
+        </table>
+        <p class="small" style="margin-top:8px">Frontmatter (7 required): <code>ticket</code>, <code>title</code>, <code>status</code>, <code>created</code>, <code>type</code> (AFK/HUMAN), <code>branch</code>, <code>blocked_by</code>. <b><code>updated</code> is derived</b> from <code>git log</code>, never stored, and shown only live (<code>plan:status -- --json</code>) — no committed table carries a date. <b>One PR per ticket.</b></p>
+      </div>
+
+      <div class="card plan">
+        <h3>The <code>plan:*</code> tooling</h3>
+        <table style="box-shadow:none">
+          <tr><th>Command</th><th></th><th>Does</th></tr>
+          <tr><td><code>plan:status</code></td><td><span class="b man">M</span></td><td>validate + regenerate dashboards (idempotent)</td></tr>
+          <tr><td><code>plan:status -- --check</code></td><td><span class="b auto">CI</span></td><td>no-write; fails on stale tables / bad frontmatter</td></tr>
+          <tr><td><code>plan:overlap -- &lt;f&gt;</code></td><td><span class="b man">M</span></td><td>wave-eligibility: OVERLAP/DISJOINT/UNKNOWN per pair</td></tr>
+          <tr><td><code>plan:links</code></td><td><span class="b man">M</span></td><td>worktree↔ticket↔PR table; flags stale worktrees</td></tr>
+          <tr><td><code>plan:sync</code></td><td><span class="b man">M</span></td><td>merges the base into the ticket branch; regenerates dashboard conflicts away</td></tr>
+          <tr><td>pre-commit regen</td><td><span class="b auto">A</span></td><td><code>lint-staged</code> re-runs generator, re-stages tables</td></tr>
+          <tr><td>CI gate</td><td><span class="b auto">A</span></td><td><code>planning.yml</code> — separate from <code>ci.yml</code></td></tr>
+        </table>
+        <p class="small" style="margin-top:8px"><b>Generated, never hand-edit:</b> everything between <code>&lt;!-- TICKETS:START --&gt;</code> / <code>END</code> markers (feature tables + the portfolio index). Prose outside the markers is yours.</p>
+      </div>
+    </div>
+
+    <div class="grid c3" style="margin-top:16px">
+      <div class="card plan"><h3 class="small">Merge-gated <span class="b man">default</span></h3><p class="small">Tickets run one-at-a-time in <code>blocked_by</code> order; next starts only after merge. <b>Required</b> for migration/RLS/auth/credit.</p></div>
+      <div class="card plan"><h3 class="small">Stacked <span class="b man">opt-in</span></h3><p class="small">Branch N+1 off N's head; merge bottom-up. For mechanical, genuinely-coupled multi-ticket work.</p></div>
+      <div class="card plan"><h3 class="small">Wave <span class="b man">opt-in</span></h3><p class="small">Disjoint dependency-free tickets in parallel worktrees (max 3); integrated by <code>merge-coordinator</code>, never onto <code>main</code>.</p></div>
+    </div>
+
+    <p class="note">⚠ Known limit — <code>plan:overlap</code> is <b>feature-scoped</b>: it only compares tickets <i>inside one feature</i>. Two tickets each "disjoint" within their own feature can still both touch one shared file, so the orchestrator must union Files-in-scope across <b>all</b> in-flight features by hand (gotchas #1). Minor doc staleness: <code>docs/CLAUDE.md</code> still calls the merge-coordinator "(upcoming)" though it shipped.</p>
+  </section>
+
+  <!-- ===================== WORKTREES ===================== -->
+  <section id="worktrees">
+    <h2><span class="tag" style="background:var(--tree)"></span>④ Layer 2 — worktree isolation, locking &amp; git guards <span class="b ok">Shipped</span> <a class="anchorh" href="#worktrees">#</a></h2>
+    <p class="lede">Several Claude sessions run in parallel, each in its own worktree under <code>.claude/worktrees/&lt;name&gt;</code> on branch <code>worktree-&lt;name&gt;</code>. The hard truth this layer manages: a worktree isolates your <b>files</b>, <b>not the git graph</b> — the object store and refs (<code>main</code>, <code>origin/*</code>) are <i>shared</i>.</p>
+
+    <div class="grid c2">
+      <div class="card tree">
+        <h3>The 3 shell commands <span class="b man">Manual</span></h3>
+        <p class="small kv">defined in ~/.bashrc (not in repo)</p>
+        <ul class="tight">
+          <li><code>cw &lt;name&gt;</code> — create worktree + branch, launch Claude inside it. <code>cw ls</code> = fzf picker (name · branch · dirty · last session), opens with <code>--continue</code>.</li>
+          <li><code>cwrm &lt;name&gt;</code> — <b>local half only</b>: <code>worktree remove</code> + <code>branch -d worktree-&lt;name&gt;</code>. Remote delete &amp; <code>prune</code> are separate.</li>
+          <li><code>wts</code> — status table of all worktrees: branch, dirty/clean, <b>"✓ in main" (detects squash-merges)</b>, and the matching <code>cwrm</code> hint.</li>
+        </ul>
+      </div>
+      <div class="card tree">
+        <h3>node_modules symlink <span class="b auto">Automatic</span></h3>
+        <p>A <code>SessionStart</code> hook detects a linked worktree (<code>git-dir ≠ git-common-dir</code>) and, only if absent, symlinks <code>node_modules</code> → the main repo's. Millisecond setup, zero extra disk; the main checkout is never touched. Need different deps? <code>rm node_modules &amp;&amp; npm install</code> in that worktree.</p>
+      </div>
+    </div>
+
+    <div class="grid c2" style="margin-top:16px">
+      <div class="card tree">
+        <h3>Worktree lock <span class="b auto">Automatic</span> · crash-safe</h3>
+        <p class="small">Lock file <code>&lt;git-dir&gt;/worktree-locks/&lt;name&gt;.lock</code> = <code>{pid, sessionId, branch, acquiredAt}</code>. Acquired with an atomic exclusive create at <code>SessionStart</code>; released at <code>SessionEnd</code> only if it's ours.</p>
+        <p class="small"><b>Crash-safety:</b> a hard kill runs no end hook, so the real cleanup is <b>reclaim-on-next-startup</b> — liveness is <code>process.kill(pid,0)</code> against the pid <i>persisted on disk</i>, dead only on <code>ESRCH</code> (never steals a lock it isn't sure is dead). A live foreign session triggers a loud but <b>non-blocking</b> warning (SessionStart can't abort).</p>
+      </div>
+      <div class="card tree">
+        <h3>The two git guards <span class="b auto">Automatic</span> · <code>PreToolUse(Bash)</code></h3>
+        <p class="small"><b>guard-worktree-main.sh</b> — inside a worktree, blocks (exit 2) <code>fetch</code> · <code>pull</code> · <code>rebase</code> · <code>merge main/origin-main</code> · <code>checkout/switch main</code>. Allows <code>push</code> (so <code>gh pr create</code> works), <code>checkout main -- &lt;path&gt;</code>, <code>checkout -b foo main</code>. Fail-open in the main checkout. The block names the sanctioned refresh, <code>npm run plan:sync</code>: it merges the base into the current branch only and moves no shared ref.</p>
+        <p class="small"><b>guard-locked-git.mjs</b> — denies a git <b>mutation</b> (<code>push commit reset merge rebase switch checkout clean</code>, <code>branch -d/-D</code>) only when a <b>foreign live session</b> holds this worktree's lock. Read-only git &amp; non-git always allowed. Fail-open on any error.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Why "freeze main during a wave" — the shared-refs failure mode</summary>
+      <div class="dc">
+        All worktrees share one object store and one set of refs; only HEAD, the index, and the working tree are per-worktree. So if <code>main</code>/<code>origin</code> moves — a <code>git pull</code> or <code>fetch</code> in <i>any</i> worktree — every worktree's view of <code>main</code> shifts in the same instant. A parallel agent's next <code>git status</code>/<code>log</code>/<code>diff main</code> suddenly shows foreign commits; it tries to reconcile work it never did and derails. <b>The rule:</b> during a wave, nobody touches shared refs from inside a worktree; each works on its own branch against a pinned base; <code>main</code> is refreshed later from the <b>main checkout</b>. <code>gh pr merge --squash</code> is safe because it's remote-only. The <code>guard-worktree-main.sh</code> hook makes this structural rather than a rule-of-thumb (it only guards Claude's Bash-tool git, though — a human typing <code>git switch main</code> by hand is not intercepted).
+      </div>
+    </details>
+
+    <div class="card tree" style="margin-top:14px">
+      <h3>Bonus: the two-axis statusline <span class="b auto">Automatic</span></h3>
+      <p class="small">Answers "is my work <b>secured</b>?" and "is it <b>landed</b>?" independently, every prompt (global <code>~/.claude/statusline-command.sh</code>, fail-open):</p>
+      <div class="twoaxis">
+        <div><b class="small">Axis 1 · local ↔ GitHub</b> <span class="kv">(double arrows)</span>
+          <div class="pill-row"><code>⊘ unpushed</code><code>⇡2</code><code>⇣2</code><code>⇅ synced</code></div></div>
+        <div><b class="small">Axis 2 · branch ↔ main</b> <span class="kv">(single arrows)</span>
+          <div class="pill-row"><code>↑3 ↓1 main</code><code>✓ in main</code><code>— cwrm foo</code><code>⋯ 2wt</code></div></div>
+      </div>
+      <p class="small" style="margin-top:6px"><code>⌂</code> main checkout · <code>⊟</code> a worktree · <code>*3</code> uncommitted files. "✓ in main" even detects squash-merges — your cue to <code>cwrm</code>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PIPELINES ===================== -->
+  <section id="pipelines">
+    <h2><span class="tag" style="background:var(--pipe)"></span>⑤ Layer 3 — agent-execution &amp; PR-landing pipelines <span class="b ok">Shipped · dogfooded 2026-06-29</span> <a class="anchorh" href="#pipelines">#</a></h2>
+    <p class="lede">Four pieces, nesting outer-to-inner: <b>orchestrate-wave</b> → <b>ticket-executor</b> → <b>the executor skill it loads</b> → that skill's subagents, with <b>merge-coordinator</b> as an optional batch-landing alternative. None of them edit code at the top level — they orchestrate subagents.</p>
+
+    <div class="grid c2">
+      <div class="card pipe">
+        <h3><span class="ix">/skill</span> orchestrate-wave <span class="b man">Human-facing</span></h3>
+        <p class="small">The conversational orchestrator you talk to. 7 steps: <b>Role · Pre-flight gate · Launch · Observe · Land · Recycle · Evolve</b>. It gates candidates, dispatches ≤3 executors, watches completion signals (it <i>cannot</i> see "working vs blocked" inside a worktree — gotchas #4), lands green PRs under freeze-main, and recycles. Must be the <b>sole</b> live session in the main checkout (#10).</p>
+        <p class="small kv">${CLAUDE_PLUGIN_ROOT}/skills/orchestrate-wave/ · backed by gotchas.md (10 field findings)</p>
+      </div>
+      <div class="card pipe">
+        <h3><span class="ix">agent</span> ticket-executor <span class="b auto">Dispatched by a wave only</span></h3>
+        <p class="small">One ticket, one worktree. It is the wave's <b>isolation shell</b>: a fresh context is only worth its price when it buys isolation or parallelism, and a wave buys both. A single ticket outside a wave uses <b>no executor agent</b> — the conductor loads the executor skill in its own context. It runs the mode the wave handed it, decided by the <b>shape of the unit of work — never by importance and never by class</b> (gotchas #9 — the v1 importance rule burned ~310k tokens running the full pipeline on prose):</p>
+        <ul class="tight small">
+          <li><b>No runtime behavior, real substance</b> → <code>/direct-ticket</code>, single review pass, with its class's floor armed — prose, docs, skills, agent definitions, consequential config, a mechanical refactor</li>
+          <li><b>No runtime behavior, unmistakably trivial</b> → <code>/direct-ticket</code>, lightweight, only on an empty floor — a typo, a flag, a bump</li>
+          <li><b>One code ticket with real runtime behavior</b> → <code>/lean-ticket</code>, whatever its class — the class arms the <b>floor inside</b> that run, it never picks the skill</li>
+        </ul>
+        <p class="small">The multi-ticket shape (<code>/execute-tickets</code>) sits in the agent's own table only to name the shape it is <i>not</i>: a wave hands each executor exactly one ticket id.</p>
+        <p class="small kv">.claude/agents/ticket-executor.md · tools incl. Skill + Agent (the skills it loads dispatch the workers)</p>
+      </div>
+    </div>
+
+    <div class="card pipe" style="margin-top:16px">
+      <h3><span class="ix">/skill</span> execute-tickets — the multi-ticket pipeline <span class="b auto">Automatic once started</span></h3>
+      <p class="small">Its unit of work is a <b>run of several tickets</b>, and it adds only what that shape adds: the <b>modes</b> (merge-gated · stacked · wave) with their per-ticket base handling, and an optional Phase-0 <b>convention scout</b> — a read-only agent producing an evidence-cited "conventions brief", worth its dispatch only when several tickets in the run will reuse it.</p>
+      <p class="small">Per ticket it then runs the <b>same spine plus catalog</b> the single-ticket executor describes. Those three things are defined once, in <code>skills/lean-ticket/SKILL.md</code>; this pipeline — and this page — cite them and keep no copy, which is why there is no fixed stage list here:</p>
+      <table style="margin-top:8px">
+        <tr><th>Part</th><th>What it is</th><th>Defined in</th></tr>
+        <tr><td><b>The spine</b></td><td>the closed list every code ticket runs whole, never shortened: branch (base pinned) → implement with tests in one dispatch → one independent adversarial review of the diff → the gate, run once by the orchestrator → commit + one PR it never merges</td><td><code>lean-ticket</code> › <i>The spine — a closed list, described once</i></td></tr>
+        <tr><td><b>The floor</b></td><td>the review that is <b>mandatory</b> for this ticket's class, read from the effective policy and armed before any judgment is exercised; an executor may exceed it, never undercut it</td><td>the class and its floor: <code>docs/_conventions/review-policy.md</code> · the name→action mapping: <code>lean-ticket</code> › <i>Step 0 — Classify and arm</i></td></tr>
+        <tr><td><b>The catalog</b></td><td>the shipped stations that may be armed <i>around</i> the spine — armed by a floor entry, or by a <b>named risk</b> written into that ticket's review plan, and by nothing else</td><td><code>lean-ticket</code> › <i>The catalog</i></td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">Every review station diffs the <b>working tree</b> of the ticket's checkout against the base pinned when its branch was cut. That form is load-bearing: the implementer never commits — the commit is the orchestrator's last step — so asking for a range that ends at <code>HEAD</code> would hand the reviewer an empty diff and buy a vacuous pass. The gate itself is the orchestrator's single run of the <code>gate</code> command from <code>automation.config.json</code>, and no subagent runs it.</p>
+      <p class="small" style="margin-top:8px"><b>Why legibility is its own station:</b> correctness/convention <i>gates the merge</i>; legibility <i>gates whether a human is shown the PR at all</i>. They're orthogonal — a PR can be merge-correct yet illegible, or legible yet wrong. It's <b>fail-closed</b> with a bounded escape hatch (after 3 fix attempts, open the PR <i>with</i> a <code>⚠ input-integrity error unresolved</code> note rather than hand over a clean-looking-but-degraded artifact). Catches the real classes: stale-merged claims (<code>unfaithful-description</code>, PR #220) and glued squash messages (<code>concatenated-history</code>, PR #399). Shipped in PR #408.</p>
+      <p class="note">Hard checkpoints that stop and ask a human: DB migrations (local-only, never <code>db push</code> to prod, run <code>security-audit</code>, always <code>supabase stop</code>), RLS/auth/tenant changes, a new dependency, an architectural deviation, or a stale/wrong ticket. Fix-attempt limit: 3 per ticket across all loops.</p>
+    </div>
+
+    <div class="card pipe" style="margin-top:16px">
+      <h3><span class="ix">/skill</span> merge-coordinator — optional batch integration <span class="b man">Human-triggered</span></h3>
+      <p class="small">Lands a set of finished branches serially (<code>git merge --no-ff</code>, ticket-number order) onto a fresh <code>integration/&lt;feature&gt;</code> branch behind a green <code>lint &amp;&amp; build &amp;&amp; test</code> gate. It <b>never touches <code>main</code> and never touches a PR</b> — output is the integration branch + a per-branch report.</p>
+      <p class="small"><b>Conflict classification</b> (deterministic, CI-tested core — the skill never eyeballs it): pipe <code>git diff --name-only --diff-filter=U</code> into <code>merge-coordinator-core.mjs decide</code> → <code>{action, sensitive, nonSensitive}</code>, <b>exit 3 on halt-sensitive</b>.</p>
+      <div class="pill-row">
+        <span class="b sens">sensitive → halt</span>
+        <code>supabase/migrations/</code><code>supabase/schema.sql</code><code>src/lib/platform/</code><code>src/lib/supabase/admin.ts</code><code>src/app/api/chat/</code>
+      </div>
+      <p class="small" style="margin-top:6px"><b>When to reach for it vs continuous <code>gh pr merge --squash</code>:</b> only when you want the whole wave validated <i>together</i> before PRs land. It removes the manual labor of hand-walking merges; it does <b>not</b> parallelize (merge is serial). Genuinely coupled tickets belong in stacked mode — a semantic conflict here is reported as "should have been stacked, not waved," never papered over.</p>
+    </div>
+
+    <details>
+      <summary>The 10 field gotchas (dogfooding log, all 2026-06-29)</summary>
+      <div class="dc">
+        <ol class="tight">
+          <li><b>plan:overlap is feature-scoped</b> → union Files-in-scope across ALL in-flight tickets.</li>
+          <li><b>Files-in-scope must be real repo paths</b> (prose → false-negative overlap).</li>
+          <li><b>Launch unit = a single ticket id</b>, never a feature (else an executor grabs a sibling's ticket).</li>
+          <li><b>Working-vs-blocked is invisible</b> from outside a worktree → trust completion + structured report.</li>
+          <li><b>Generated READMEs are undeclared shared writes</b> → expect mechanical residue; "disjoint files" ≠ zero shared writes.</li>
+          <li><b>Recycle order + the <code>gh --delete-branch</code> trap</b> → remove → <code>branch -D</code> → <code>push origin --delete</code> → prune.</li>
+          <li><b>Freeze main</b> → remote-only <code>gh pr merge --squash</code>; never <code>git pull</code> local main mid-wave.</li>
+          <li><b>Nested dispatch confirmed</b> (<code>NESTED_OK_42</code>, no depth/allowlist limit).</li>
+          <li><b>Full pipeline is overkill for no-runtime-behavior tickets</b> → trigger on executable behavior (drove the executor's mode-by-behavior split).</li>
+          <li><b>Orchestrator = sole main-checkout session</b>; gate every recycle/branch-delete on the PR being <i>merged</i> first.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== SAFETY NET ===================== -->
+  <section id="safety">
+    <h2><span class="tag" style="background:var(--safe)"></span>⑥ The automatic safety net — what fires, when <span class="b auto">Automatic</span> <a class="anchorh" href="#safety">#</a></h2>
+    <p class="lede">Every hook is wired in <code>.claude/settings.json</code> and travels into every checkout because <code>.claude/</code> is now selectively tracked. You never invoke these — they protect the steps above.</p>
+    <table>
+      <tr><th>Hook event</th><th>What runs</th><th>Effect</th><th>File</th></tr>
+      <tr><td><code>SessionStart</code></td><td>node_modules symlink</td><td>links deps in a worktree (no-op in main checkout)</td><td><code>.claude/settings.json</code></td></tr>
+      <tr><td><code>SessionStart</code></td><td>worktree-lock (acquire/reclaim)</td><td>atomic lock; warns on live foreign contention</td><td><code>.claude/hooks/worktree-lock.mjs</code></td></tr>
+      <tr><td><code>SessionEnd</code></td><td>worktree-lock (release)</td><td>removes our lock; stale ones reclaimed next start</td><td><code>scripts/worktree-lock-core.mjs</code></td></tr>
+      <tr><td><code>PreToolUse(Bash)</code></td><td>guard-worktree-main.sh</td><td><b>exit 2</b> on fetch/pull/rebase/merge-main in a worktree</td><td><code>.claude/hooks/guard-worktree-main.sh</code></td></tr>
+      <tr><td><code>PreToolUse(Bash)</code></td><td>guard-locked-git.mjs</td><td><b>deny</b> mutating git under a foreign live lock</td><td><code>.claude/hooks/guard-locked-git.mjs</code></td></tr>
+      <tr><td><code>Stop</code></td><td>supabase-stop reminder</td><td>nudge to <code>supabase stop</code> after a turn</td><td><code>.claude/hooks/supabase-stop-reminder.sh</code></td></tr>
+      <tr><td>git <code>pre-commit</code></td><td>lint-staged → plan:status</td><td>regenerates &amp; re-stages dashboards on planning edits</td><td><code>.husky/pre-commit</code></td></tr>
+      <tr><td>CI <code>push/PR</code></td><td>planning <code>--check</code></td><td>fails stale tables / invalid frontmatter</td><td><code>.github/workflows/planning.yml</code></td></tr>
+    </table>
+    <p class="note">All guards are <b>fail-open</b> (any internal error → command/session proceeds) and the decision logic lives in CI-tested cores (<code>worktree-lock-core.mjs</code>, <code>merge-coordinator-core.mjs</code>) so the thin hooks never re-derive policy by eye. Caveat: the guards only see git that <b>Claude</b> runs through the Bash tool — manual terminal git is unguarded.</p>
+  </section>
+
+  <!-- ===================== CHEAT SHEET ===================== -->
+  <section id="cheatsheet">
+    <h2><span class="tag" style="background:var(--ink)"></span>⑦ Cheat-sheet — the real command sequence <a class="anchorh" href="#cheatsheet">#</a></h2>
+    <div class="grid c2">
+      <div class="card">
+        <h3>Solo worktree lifecycle</h3>
+<pre><code>source ~/.bashrc          # cw/cwrm/wts available
+
+cw feedback-work          # new worktree + branch, launch Claude
+cw ls                     # fzf picker over existing worktrees
+# …work, commit on the branch, then:
+gh pr create              # push is allowed; pull/fetch/rebase blocked
+npm run plan:sync         # base moved? merge it into this branch, regenerate
+
+wts                       # which worktrees are "✓ in main"?
+npm run plan:links        # same + live PR state (OPEN/MERGED/CLOSED)
+
+# after it lands in main:
+cwrm feedback-work        # local remove + branch -d</code></pre>
+      </div>
+      <div class="card">
+        <h3>Running a parallel wave</h3>
+<pre><code># 1. gate
+npm run plan:overlap -- &lt;feature&gt;
+#    union Files-in-scope across ALL in-flight features
+
+# 2. orchestrate (conversational)
+/orchestrate-wave         # gates, dispatches ≤3 executors,
+                          # lands green PRs, recycles
+
+# 3. land each green PR (remote-only)
+gh pr merge --squash      # NEVER git pull local main mid-wave
+
+# 4. recycle (gate on PR actually merged)
+git worktree remove .claude/worktrees/&lt;n&gt;
+git branch -D worktree-&lt;n&gt;
+git push origin --delete worktree-&lt;n&gt;
+git worktree prune
+# refresh local main only AFTER the wave drains</code></pre>
+      </div>
+    </div>
+    <div class="grid c2" style="margin-top:16px">
+      <div class="card">
+        <h3>Planning a feature</h3>
+<pre><code>cp -r docs/_templates/feature docs/open/&lt;feature&gt;
+# fill README overview, pick a mode
+# add NN-slug.md from docs/_templates/feature/_ticket.md
+npm run plan:status              # render dashboards
+npm run plan:status -- --check   # what CI will check</code></pre>
+      </div>
+      <div class="card">
+        <h3>Invoking the agents directly</h3>
+<pre><code>/execute-tickets         # run a feature's tickets (merge-gated/
+                         # stacked/wave) via the subagent pipeline
+/merge-coordinator       # validate a whole wave on an
+                         # integration/&lt;feature&gt; branch first
+# or dispatch one ticket via the Agent tool:
+#   subagent_type: ticket-executor, isolation: worktree</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MID-FLIGHT ===================== -->
+  <section id="midflight">
+    <h2><span class="tag" style="background:var(--mid)"></span>⑧ What's still mid-flight <a class="anchorh" href="#midflight">#</a></h2>
+    <p class="lede">The <b>tooling and conventions above are done</b>. Two genuine works-in-progress, plus an AFK-ready backlog and exploratory sketches.</p>
+
+    <div class="grid c2">
+      <div class="card mid">
+        <h3>platform-hardening <span class="b mid">Mid-flight · method only</span></h3>
+        <p class="small">A focused security sweep targeting <b>one defect class</b>: a concern with a canonical home in <code>src/lib/platform/*</code> that's reimplemented inline at call sites. Deliberately <b>not</b> a "find all issues" pile (the failure mode of a prior 1,330-finding attempt).</p>
+        <p class="small"><b>Method — "anchor-and-divergence" (the proof ledger):</b> anchor = an exported helper (<code>requireAdmin</code>, <code>deductCreditsForProduct</code>…); primitive = the raw thing it wraps; divergence = a call site using the primitive instead, with a per-concern false-positive filter; each site gets a verdict from a closed set <code>USE_EXISTING / EXTRACT / COLLISION / LAYERING / OK</code>. Bounded ledger, not a findings dump.</p>
+        <p class="small"><b>Status:</b> method "validated on 3 concerns, not yet a full sweep." 3 of ~18 concerns swept (tenant-membership, credit-deduction, auth-checks), <b>analysis only — zero fix PRs landed</b>. Notable: a client-side credit top-up flagged <code>LAYERING (high)</code>. <span class="b">unmanaged</span> — no convention tickets, holds a method + ledger.</p>
+        <p class="small kv">docs/open/platform-hardening/00-method-and-proof-ledger.md</p>
+      </div>
+      <div class="card mid">
+        <h3>e2e-staging-smoke <span class="b mid">Mid-flight</span> <span class="b human">Human-blocked</span></h3>
+        <p class="small">Playwright browser smoke against the <b>live staging deployment</b> (catches env/deploy/RLS/auth drift). Merge-gated. <b>1 done · 4 open · 4 blocked.</b></p>
+        <p class="small"><b>Done:</b> #01 — harness + <i>unauthenticated public smoke</i> + CI workflow (manual dispatch + twice-daily schedule), runs with <b>zero secrets</b> (PR #411).</p>
+        <p class="small"><b>Blocked — the whole authenticated half waits on a person:</b></p>
+        <ul class="tight small">
+          <li><b>#02</b> provision staging test user + GitHub secrets — <span class="b human">HUMAN</span>, the hard gate</li>
+          <li><b>#03</b> auth session fixture + dashboard smoke — AFK, <code>blocked_by [2]</code></li>
+          <li><b>#04</b> per-product smoke flows — AFK, <code>blocked_by [3]</code></li>
+          <li><b>#05</b> post-deploy trigger (Railway webhook) — <span class="b human">HUMAN</span>, optional</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:22px 0 6px;font-size:15.5px">Active managed features — the AFK-ready backlog</h3>
+    <table>
+      <tr><th>Feature</th><th>Open</th><th>Blk</th><th>What's left</th><th>Ready?</th></tr>
+      <tr><td>responses-api-migration</td><td>4</td><td>0</td><td>Decommission dead Assistants-API code before OpenAI's 2026-08-26 sunset; #01 also fixes a live P1 GPT-5 edit bug</td><td><span class="b auto">AFK</span> merge-gated</td></tr>
+      <tr><td>feedback-fixes</td><td>3</td><td>0</td><td>#08 chat verbosity · #09 hosted web access · #10 förderscreener edit permission (schema+auth)</td><td><span class="b auto">AFK</span></td></tr>
+      <tr><td>observability</td><td>2</td><td>0</td><td>#02 admin observability page · #03 Sentry MCP integration</td><td><span class="b auto">AFK</span></td></tr>
+      <tr><td>admin-tenant-assign-crash</td><td>1</td><td>0</td><td>#02 trace &amp; fix the client-side full-page crash (Sentry delivery #01 shipped)</td><td><span class="b auto">AFK</span></td></tr>
+      <tr><td>tenant-branding-css-orphaning</td><td>1</td><td>0</td><td>#01 stop orphaning stale theme-CSS → 400 on page load</td><td><span class="b auto">AFK</span></td></tr>
+      <tr><td>agent-context</td><td>1</td><td>0</td><td>#07 optional Tier-2 nested CLAUDE.md</td><td><span class="b mid">Deferred</span> by owner</td></tr>
+      <tr><td>e2e-staging-smoke</td><td>4</td><td>4</td><td>authenticated suite (see above)</td><td><span class="b human">Human</span></td></tr>
+    </table>
+
+    <details style="margin-top:14px">
+      <summary>Exploratory / unmanaged folders (listed in the portfolio, not validated, no convention tickets)</summary>
+      <div class="dc">
+        <ul class="tight">
+          <li><b>platform-hardening</b> — the anchor-and-divergence method + 3-concern ledger (above).</li>
+          <li><b>foerderscreener-refactor</b> — large multi-phase product rebuild; phases 0–1 complete, phase 2 vocabulary done, phase 3 unblocked.</li>
+          <li><b>feedback-triage</b> — the triage <i>process</i> + working records that feed the managed <code>feedback-fixes</code> feature.</li>
+          <li><b>unified-chat</b> — exploratory design toward a unified chat experience (guidelines + design-agent prompt).</li>
+          <li><b>design-rework-visionhub</b> — gitignored UI redesign sketch; on disk, not in the committed portfolio.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== TIMELINE ===================== -->
+  <section id="timeline">
+    <h2><span class="tag" style="background:var(--ink)"></span>⑨ The 24 commits since Thu 25 Jun <a class="anchorh" href="#timeline">#</a></h2>
+    <p class="lede">The build order that produced everything above — worktree safety → planning tooling → review gates → the wave orchestrator → archival.</p>
+    <div class="timeline">
+      <div class="t"><span class="d">06-29</span><span class="h">cf9f90e</span><span>chore(planning): archive 7 completed features to docs/done (#419)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">901c59d</span><span>chore(planning): archive parallel-orchestrator to docs/done (#418)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">aab2aee</span><span>feat(orchestrator): #02 ticket-executor agent (three-mode) + gotchas 9-10 (#417)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">bb58614</span><span>feat(orchestrator): #01 orchestrate-wave skill + gotchas log (#416)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">0a326f8</span><span>docs(planning): add parallel-orchestrator feature (#414)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">6981c2b</span><span>feat(worktree): block fetch/pull/rebase/merge-main in worktrees + graph isolation (#413)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">3ea15c0</span><span>chore(skills): #05 align to-tickets + execute-tickets with planning schema (#412)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">d4f2b7b</span><span>test(e2e): #01 playwright harness + public smoke (#411)</span></div>
+      <div class="t"><span class="d">06-29</span><span class="h">567f3ed</span><span>fix(admin): #02 disable prefetch on admin nav links (#410)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">e760fa5</span><span>chore(planning): #07 auto-regenerate dashboards in pre-commit (#409)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">d72350c</span><span>feat(execute-tickets): #01 input-integrity review gate (#408)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">1dd5675</span><span>docs(runbooks): fix stale refs in parallel-ticket-execution</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">8582b5a</span><span>feat(worktree): #02 gated merge-coordinator skill (#407)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">703ba38</span><span>chore(claude): #05 track .claude/ selectively (drop blanket gitignore) (#406)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">e646cde</span><span>docs(planning): #05 scaffold track-.claude/ ticket + reblock #02 (#405)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">a9caefa</span><span>ci: cache .next/cache and ESLint to speed up the quality job (#404)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">a2ffc4d</span><span>docs(planning): #02 merge-coordinator scope &amp; positioning (#403)</span></div>
+      <div class="t"><span class="d">06-26</span><span class="h">cda2a06</span><span>docs(runbooks): worktree toolchain hub + split out worktree-lock runbook (#402)</span></div>
+      <div class="t"><span class="d">06-25</span><span class="h">5f8b58a</span><span>feat(worktree): #04 worktree lock warn + git-guard (#401)</span></div>
+      <div class="t"><span class="d">06-25</span><span class="h">05c8c44</span><span>docs(planning): harden #04 worktree-lock + scaffold pr-legibility-gate (#400)</span></div>
+      <div class="t"><span class="d">06-25</span><span class="h">c4ebf7e</span><span>feat(worktree): #03 ticket-branch-PR linking (+ respec, split lock to #04) (#399)</span></div>
+      <div class="t"><span class="d">06-25</span><span class="h">f958956</span><span>feat(planning): #01 plan:overlap wave-eligibility checker (#396)</span></div>
+      <div class="t"><span class="d">06-25</span><span class="h">f8cd9d6</span><span>fix(chat): #02 thread request abort signal into streamText (#398)</span></div>
+      <div class="t"><span class="d">06-25</span><span class="h">9217c51</span><span>fix(chat): #01 abort-safe stream producer (#397)</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Generated 2026-06-29 from a scan of 24 commits + the runbooks, skills, agents, hooks and planning docs on <code>main</code> (@ cf9f90e).
+  Deep dives: <code>docs/runbooks/parallel-ticket-execution.md</code> · <code>how-worktrees-work.md</code> · <code>worktree-lock.md</code> · <code>claude-statusline.md</code> · <code>docs/CLAUDE.md</code>.
+  This is a point-in-time snapshot, not a generated dashboard — it won't self-update.
+</footer>
+
+</body>
+</html>

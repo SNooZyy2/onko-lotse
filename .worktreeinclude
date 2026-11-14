@@ -1,0 +1,12 @@
+# Dateien, die beim Anlegen eines Worktrees (claude --worktree <name>)
+# automatisch mitkopiert werden. Es werden NUR Pfade kopiert, die hier
+# matchen UND in .gitignore stehen — getrackte Dateien nie.
+#
+# Seit .claude/ selektiv getrackt wird (hooks, agents, settings.json und die
+# Skills asana/execute-tickets), reisen diese über den normalen Checkout in
+# jeden Worktree — sie müssen hier NICHT mehr gelistet werden. Übrig bleiben
+# nur die wirklich git-ignorierten, maschinenlokalen Dateien.
+
+.env.local
+.mcp.json
+.claude/settings.local.json
