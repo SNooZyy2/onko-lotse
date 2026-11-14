@@ -292,7 +292,7 @@ app.post('/api/chat', limiter, checkAccess, express.json({ limit: MAX_BODY }), a
 
       const final = await stream.finalMessage();
       // Nur Zählwerte, nie Inhalte (Gesundheitsdaten).
-      if (LOG_USAGE) console.log('Nutzung:', final.stop_reason, JSON.stringify({ input: final.usage?.input_tokens, output: final.usage?.output_tokens, thinking: final.usage?.output_tokens_details?.thinking_tokens }));
+      if (LOG_USAGE) console.log('Nutzung:', final.stop_reason, JSON.stringify({ input: final.usage?.input_tokens, output: final.usage?.output_tokens, cacheRead: final.usage?.cache_read_input_tokens, cacheWrite: final.usage?.cache_creation_input_tokens, thinking: final.usage?.output_tokens_details?.thinking_tokens }));
       if (final.stop_reason === 'pause_turn') {
         conversation = [...conversation, { role: 'assistant', content: final.content }];
         continue;

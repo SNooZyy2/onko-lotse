@@ -39,6 +39,18 @@ Die Tests in `tests/e2e/` starten den echten Server gegen einen Nachbau der Anth
 Sie brauchen keinen API-Key und kosten nichts; eine lokale `.env` wird dabei überstimmt.
 Auf GitHub laufen sie bei jedem Pull Request.
 
+## Modelle vergleichen
+
+```bash
+node eval/run.mjs                 # GLM und Sonnet, je Fall genau ein API-Call
+node eval/run.mjs --models glm    # nur GLM
+```
+
+`eval/cases.json` enthält 18 fiktive Nutzereingaben, von der Befunderklärung bis zur Notfall-Triage.
+Der Runner schickt sie über den echten Server und speichert die Antworten in `eval/results/`.
+Ein zweiter Lauf fragt nur neue oder geänderte Fälle ab; `--fresh` erzwingt neue Aufrufe und kostet entsprechend.
+Der Bericht `eval/results/report.html` zeigt die Antworten blind nebeneinander, mit automatischen Prüfungen und eigener Bewertung.
+
 **Websuche:** Sie muss in der Claude Console für die Organisation freigeschaltet sein. Sonst `WEB_SEARCH=off` setzen.
 
 **OpenRouter statt Anthropic direkt:** `OPENROUTER_API_KEY` setzen, dann läuft jede Anfrage über die Anthropic-kompatible Messages-API von OpenRouter.

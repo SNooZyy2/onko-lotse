@@ -22,6 +22,7 @@ docker build -t onko-lotse . && docker run -p 3000:3000 --env-file .env onko-lot
 There is no build step, no bundler and no linter.
 E2E tests live in `tests/e2e/`: the config starts `mock-anthropic.mjs` (port 4310) and `server.js` (port 3310) with env that overrides a local `.env`, so they never reach a real provider.
 The mock is steered by keywords in the last user message (`MOCK_OVERVIEW`, `MOCK_MIDERROR`, `MOCK_EARLYERROR`) and exposes what it received at `GET /_log`.
+`eval/` compares models on 18 fictional user inputs (`node eval/run.mjs`): one real API call per case and model through `server.js`, answers cached in `eval/results/` (gitignored) and reused unless the case changed or `--fresh` is passed, because Anthropic calls cost money; `eval/report.mjs` rebuilds the blind A/B report with rule checks without new calls.
 The `E2E` workflow runs the suite on every PR; reproduce a bug there first, as a failing test, before fixing it.
 Node >= 20, ESM (`"type": "module"`).
 Changes to `skill/SKILL.md` are read once at startup, so restart the server after editing it (`npm run dev` only watches `server.js`).
