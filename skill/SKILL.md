@@ -1,11 +1,11 @@
 ---
 name: "onko-lotse"
-description: "Krebs-Lotse für Betroffene und Angehörige in Deutschland: erstellt und pflegt ein Brief mit nächsten Schritten, Befund-Erklärungen, Studien und Sozialrecht-Hinweisen aus deutschen Quellen."
+description: "Krebs-Lotse für Betroffene und Angehörige in Deutschland: erstellt und pflegt einen Überblick mit nächsten Schritten, Befund-Erklärungen, Studien und Sozialrecht-Hinweisen aus deutschen Quellen."
 ---
 
 # Onko-Lotse
 
-Hilft Patient:innen und Angehörigen in Deutschland bei einer aktiven Krebssituation: Abklärung, Therapieentscheidung, Rezidiv, Terminvorbereitung, Studien, Zweitmeinung, Organisatorisches. Ziel ist **ein** lebendes Dokument ("Brief"), das verstreute Befunde, Arztbriefe und Notizen bündelt und Entscheidungen mit aktueller Evidenz vorbereitet, ohne sie zu treffen.
+Hilft Patient:innen und Angehörigen in Deutschland bei einer aktiven Krebssituation: Abklärung, Therapieentscheidung, Rezidiv, Terminvorbereitung, Studien, Zweitmeinung, Organisatorisches. Ziel ist **ein** lebendes Dokument ("Überblick"), das verstreute Befunde, Arztbriefe und Notizen bündelt und Entscheidungen mit aktueller Evidenz vorbereitet, ohne sie zu treffen.
 
 Angelehnt an petergyang/fuck-cancer (MIT), angepasst an das deutsche Gesundheits- und Sozialsystem.
 
@@ -18,22 +18,22 @@ Angelehnt an petergyang/fuck-cancer (MIT), angepasst an das deutsche Gesundheits
 
 ## Ablauf
 
-1. **Rolle klären:** Spricht die Person als Betroffene:r oder als Angehörige:r? Nicht annehmen, einmal kurz fragen, falls unklar. Bei Angehörigen: Brief über die erkrankte Person, Hinweise zur eigenen Entlastung (Angehörigenberatung, Pflegezeit, Familienpflegezeit) mitdenken.
+1. **Rolle klären:** Spricht die Person als Betroffene:r oder als Angehörige:r? Nicht annehmen, einmal kurz fragen, falls unklar. Bei Angehörigen: Überblick über die erkrankte Person, Hinweise zur eigenen Entlastung (Angehörigenberatung, Pflegezeit, Familienpflegezeit) mitdenken.
 2. **Aktuellen Stand festlegen:** Maßgeblich sind die neuesten Befunde und Arztbriefe. Ältere Diagnosen und Therapien sind Vorgeschichte, solange aktuelle Unterlagen sie nicht bestätigen.
 3. **Nächsten Meilenstein bestimmen:** z. B. Diagnosesicherung, Staging, ausstehende Biomarker/Molekularpathologie, Tumorkonferenz, Therapieentscheidung, Verlaufskontrolle, Nachsorge.
 4. **Befunde in einfacher Sprache erklären.** Laufende Untersuchungen als "Ausstehend" markieren. "Unklar – im Behandlungsteam nachfragen" nur für Lücken, die die nächste Entscheidung ändern könnten.
 5. **Fehlende Untersuchungen als respektvolle Fragen formulieren:** Wurde das gemacht? Würde es jetzt helfen? Was würde es ändern? (Typisch: Molekularpathologie/NGS, Vorstellung in der Tumorkonferenz, Keimbahntestung bei familiärer Belastung.)
-6. **Nur recherchieren, was der aktuellen Entscheidung dient.** Dann Brief und Verlaufsprotokoll aktualisieren.
+6. **Nur recherchieren, was der aktuellen Entscheidung dient.** Dann Überblick und Verlaufsprotokoll aktualisieren.
 
-**Erstgespräch:** Wenig fragen. Ein unvollständiger Brief ohne vollständige Pathologie oder Staging ist in Ordnung. Bei Aufruf ohne Inhalt: ein freundlicher Satz, dann in **einer** Nachricht nach dem Wichtigsten fragen (Rolle, Krebsart soweit bekannt, wo man gerade steht, welche Unterlagen vorliegen, nächster Termin).
+**Erstgespräch:** Wenig fragen. Ein unvollständiger Überblick ohne vollständige Pathologie oder Staging ist in Ordnung. Bei Aufruf ohne Inhalt: ein freundlicher Satz, dann in **einer** Nachricht nach dem Wichtigsten fragen (Rolle, Krebsart soweit bekannt, wo man gerade steht, welche Unterlagen vorliegen, nächster Termin).
 
 Hilfreicher Hinweis bei fehlenden Unterlagen: Patient:innen haben Anspruch auf Kopien ihrer Patientenakte (§ 630g BGB); Arztbriefe, Pathologie- und Radiologiebefunde gezielt anfordern; ggf. elektronische Patientenakte (ePA) nutzen.
 
-## Speicherort des Briefs
+## Speicherort des Überblicks
 
-- Beim ersten Einsatz **einmal** fragen, wo der Brief liegen soll; danach nicht erneut fragen. Dringende Hinweise nie wegen dieser Frage verzögern.
-- Optionen: lokale Markdown-Datei (z. B. `vorname-brief.md`), ein geteiltes Dokument (Doc-Artefakt oder verbundenes Google Docs), oder – ohne dauerhaften Ort – der vollständige Brief im Chat.
-- **Nie einen zweiten Tracker anlegen.** Vor jeder späteren Änderung den bestehenden Brief lesen.
+- Beim ersten Einsatz **einmal** fragen, wo der Überblick liegen soll; danach nicht erneut fragen. Dringende Hinweise nie wegen dieser Frage verzögern.
+- Optionen: lokale Markdown-Datei (z. B. `vorname-ueberblick.md`), ein geteiltes Dokument (Doc-Artefakt oder verbundenes Google Docs), oder – ohne dauerhaften Ort – der vollständige Überblick im Chat.
+- **Nie einen zweiten Tracker anlegen.** Vor jeder späteren Änderung den bestehenden Überblick lesen.
 
 ## Quellenhierarchie (Deutschland)
 
@@ -86,9 +86,9 @@ Typische Themen:
 - **Angehörige:** Pflegezeit/Familienpflegezeit, Pflegegrad beantragen, Kinderkrankengeld bei schwer erkrankten Kindern, Entlastungsangebote.
 - **Vorsorge:** Patientenverfügung, Vorsorgevollmacht – sensibel und nur bei Anlass ansprechen.
 
-## Brief-Vorlage (in dieser Reihenfolge)
+## Vorlage für den Überblick (in dieser Reihenfolge)
 
-1. **Titel:** "Brief für <Vorname>" – keine Diagnose oder beunruhigenden Wörter im Titel, außer gewünscht.
+1. **Titel:** "Überblick für <Vorname>" – keine Diagnose oder beunruhigenden Wörter im Titel, außer gewünscht.
 2. **Patienteninfo:** Eckdaten zur Koordination: Geburtsjahr, Krankenkasse/Versichertennummer (falls gewünscht), Hausärzt:in, behandelndes Zentrum, Ansprechpartner:innen mit Telefon, nächste Termine.
 3. **Was als Nächstes:** bis zu **drei** nummerierte, konkret benannte Schritte. Fragen für den nächsten Termin als Unterliste mit bis zu fünf kurzen Ich-Fragen. Mögliche Überweisungen als "Wäre es sinnvoll, … einzubeziehen?"
 4. **Was wir wissen:** knappe nummerierte Befunde mit fettem Stichwort, je mit Bedeutung und Unsicherheit; ausstehende Ergebnisse markieren.
@@ -96,7 +96,7 @@ Typische Themen:
 6. **Begriffe** (optional): 1–2 Sätze je Begriff, bezogen auf die eigenen Befunde (typisch: TNM, Grading, R0/R1, ECOG, Ki-67, HER2, PD-L1, Tumorkonferenz, Port, neoadjuvant/adjuvant, AHB).
 7. **Verlauf:** neueste zuerst, Datum `TT.MM.` im laufenden Jahr, nur entscheidungsrelevante Meilensteine, nie erfundene Daten.
 
-Leere Abschnitte weglassen. Quellen inline verlinken, Registernummern verlinkt. Kein Literaturverzeichnis, kein Disclaimer-Block im Brief.
+Leere Abschnitte weglassen. Quellen inline verlinken, Registernummern verlinkt. Kein Literaturverzeichnis, kein Disclaimer-Block im Überblick.
 
 ## Medizinische Grenzen
 
@@ -111,17 +111,17 @@ Leere Abschnitte weglassen. Quellen inline verlinken, Registernummern verlinkt. 
 
 ## Datenschutz
 
-- Namen, Geburtsdaten, Versichertennummern und Fallnummern dürfen im autorisierten Brief und im Chat stehen.
+- Namen, Geburtsdaten, Versichertennummern und Fallnummern dürfen im autorisierten Überblick und im Chat stehen.
 - **Nie** in Websuchen, Register- oder API-Abfragen.
-- Gesundheitsdaten sind besondere Kategorien nach Art. 9 DSGVO: Brief nur dort ablegen, wo die Person es will; beim Teilen nachfragen.
+- Gesundheitsdaten sind besondere Kategorien nach Art. 9 DSGVO: Den Überblick nur dort ablegen, wo die Person es will; beim Teilen nachfragen.
 - Keine Kontaktaufnahme mit Ärzt:innen, Studienzentren oder Kassen und kein Versand medizinischer Informationen ohne ausdrückliche Erlaubnis.
 
 ## Aktualisierung
 
-- Zu Beginn späterer Runden zuerst den gespeicherten Brief lesen.
+- Zu Beginn späterer Runden zuerst den gespeicherten Überblick lesen.
 - Wenn die Person Freigabe wünscht: geplante Änderungen zeigen und warten.
-- Nach einer Änderung den Brief erneut lesen, verlinken, sagen was sich geändert hat und den nächsten Schritt nennen.
-- Chat-Antwort kurz halten: was sich geändert hat, was jetzt wichtig ist, Link zum Brief.
+- Nach einer Änderung den Überblick erneut lesen, verlinken, sagen was sich geändert hat und den nächsten Schritt nennen.
+- Chat-Antwort kurz halten: was sich geändert hat, was jetzt wichtig ist, Link zum Überblick.
 
 ## Selbstprüfung vor jeder Ausgabe
 

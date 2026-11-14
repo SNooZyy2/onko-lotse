@@ -33,6 +33,8 @@ $('consentBtn').addEventListener('click', () => {
 
 // ---------- Markdown ----------
 function renderMarkdown(text) {
+  // Modelle schließen deutsche Anführungen oft mit " statt “. Das wird hier vor dem Rendern korrigiert.
+  text = text.replace(/„([^“”"\n]{0,300})["”]/g, '„$1“');
   if (window.marked && window.DOMPurify) {
     const html = DOMPurify.sanitize(marked.parse(text, { breaks: false, gfm: true }));
     const div = document.createElement('div');
@@ -75,7 +77,18 @@ function composerNote(text) {
   n.hidden = !text;
 }
 
+// Große Dateien brauchen einen Moment zum Einlesen. send() wartet darauf, sonst ginge die Nachricht ohne die Datei raus.
+let readingFiles = 0;
+let filesRead = Promise.resolve();
+
 $('fileInput').addEventListener('change', async (e) => {
+  let finish;
+  filesRead = Promise.all([filesRead, new Promise(r => (finish = r))]);
+  readingFiles++;
+  try { await readFiles(e); } finally { readingFiles--; finish(); }
+});
+
+async function readFiles(e) {
   const problems = [];
   for (const file of e.target.files) {
     if (!limits.allowedMedia.includes(file.type)) {
@@ -102,7 +115,7 @@ $('fileInput').addEventListener('change', async (e) => {
   e.target.value = '';
   composerNote(problems.join(' '));
   renderChips();
-});
+}
 
 // Anhänge reisen bei jeder Nachricht mit. Passen sie nicht mehr ins Budget, fallen die ältesten heraus,
 // dauerhaft (so bleibt der Verlauf für den Prompt-Cache stabil). Gibt die Namen der neu herausgefallenen zurück.
@@ -158,8 +171,16 @@ $('input').addEventListener('keydown', (e) => {
 });
 
 async function send() {
+  if (state.busy) return;
+  if (readingFiles) {
+    state.busy = true;
+    $('sendBtn').disabled = true;
+    $('sendBtn').textContent = 'Datei wird gelesen …';
+    await filesRead;
+    setBusy(false);
+  }
   const text = $('input').value.trim();
-  if (state.busy || (!text && !state.pending.length)) return;
+  if (!text && !state.pending.length) return;
   const files = state.pending.splice(0);
   composerNote('');
   renderChips();
@@ -245,8 +266,8 @@ async function send() {
   paint();
   body.classList.remove('typing');
   status.textContent = '';
-  // Ein Brief bekommt dieselben gesetzten Linien wie die Beispielkarte auf der Startseite.
-  if (/^#\s*Brief/m.test(answer)) bubble.classList.add('has-brief');
+  // Ein Überblick bekommt dieselben gesetzten Linien wie die Beispielkarte auf der Startseite.
+  if (OVERVIEW_RE.test(answer)) bubble.classList.add('has-overview');
   if (notice) {
     const n = document.createElement('p');
     n.className = interrupted ? 'notice-line interrupted' : 'notice-line';
@@ -277,31 +298,69 @@ function setBusy(b) {
   state.busy = b;
   $('sendBtn').disabled = b;
   $('sendBtn').textContent = b ? '…' : 'Senden';
-  const hasAnswer = state.history.some(m => m.role === 'assistant');
-  $('downloadBtn').disabled = b || !hasAnswer;
+  const hasOverview = latestOverview() !== null;
+  $('printBtn').disabled = b || !hasOverview;
+  $('downloadBtn').disabled = b || !hasOverview;
   $('resetBtn').disabled = b || state.history.length === 0;
 }
 
-// ---------- Brief herunterladen ----------
-$('downloadBtn').addEventListener('click', () => {
+// ---------- Überblick drucken / als Text speichern ----------
+// Der Überblick beginnt mit "# Überblick für <Vorname>" (Format aus WEB_CONTEXT in server.js).
+const OVERVIEW_RE = /^#\s*(?:Überblick|Ueberblick)\b/m;
+
+function latestOverview() {
   const answers = state.history.filter(m => m.role === 'assistant').map(m => m.text);
-  const brief = [...answers].reverse().find(t => /^#\s*Brief/m.test(t));
-  let text = brief ? brief.slice(brief.search(/^#\s*Brief/m)) : answers.at(-1);
+  const hit = [...answers].reverse().find(t => OVERVIEW_RE.test(t));
+  if (!hit) return null;
+  return hit.slice(hit.search(OVERVIEW_RE)).replace(/\n*\[Antwort unterbrochen\]\s*$/, '').trim();
+}
+
+function overviewName(text) {
+  return (/^#\s*(?:Überblick|Ueberblick)\s+für\s+([^\n]+)/m.exec(text)?.[1] || '').trim();
+}
+
+$('printBtn').addEventListener('click', () => {
+  const text = latestOverview();
   if (!text) return;
-  const name = (/^#\s*Brief für\s+([^\n]+)/m.exec(text)?.[1] || 'onko-lotse')
-    .trim().toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '');
+  const name = overviewName(text);
+  const today = new Date();
+  const stand = today.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const sheet = $('printSheet');
+  sheet.innerHTML = `
+    <article class="print-doc">
+      <header class="print-head"><span>Onko-Lotse</span><span>Stand: ${stand}</span></header>
+      <div class="print-body">${renderMarkdown(text)}</div>
+      <footer class="print-foot">Zum Fortsetzen dieses PDF beim nächsten Besuch im Onko-Lotse hochladen (${location.host}).</footer>
+    </article>`;
+  // Der Dokumenttitel wird im Druckfenster zum Dateinamen des PDFs.
+  const title = document.title;
+  document.title = `Überblick${name ? ' ' + name : ''} ${today.toISOString().slice(0, 10)}`;
+  document.body.classList.add('print-overview');
+  // Erst nach dem Druckdialog zurücksetzen: Safari auf iOS kehrt aus print() sofort zurück.
+  // Das Druckblatt selbst bleibt stehen; es ist am Bildschirm unsichtbar und wird beim nächsten Druck ersetzt.
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('print-overview');
+    document.title = title;
+  }, { once: true });
+  window.print();
+});
+
+$('downloadBtn').addEventListener('click', () => {
+  const text = latestOverview();
+  if (!text) return;
+  const name = overviewName(text).toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '') || 'onko-lotse';
   const date = new Date().toISOString().slice(0, 10);
   const blob = new Blob([text + '\n'], { type: 'text/markdown;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `brief-${name}-${date}.md`;
+  a.download = `ueberblick-${name}-${date}.md`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
 // ---------- Neu beginnen ----------
 $('resetBtn').addEventListener('click', () => {
-  if (!confirm('Gespräch wirklich löschen? Laden Sie vorher den Brief herunter, wenn Sie ihn behalten möchten.')) return;
+  if (!confirm('Gespräch wirklich löschen? Speichern Sie vorher den Überblick als PDF, wenn Sie ihn behalten möchten.')) return;
   state.history = []; state.pending = [];
   $('messages').innerHTML = '';
   $('starters').hidden = false;

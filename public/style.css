@@ -1,11 +1,11 @@
 /* Hallmark · shape: Workbench (draw 38ab08, swapped from Marquee Hero) · genre: editorial · theme: Atelier (deal 3/3, seed orientierung-bei-krebs-betroffene-483c·d7b9b8e5·2026-11-14·r1) · redesign: full · job: try
- * hero: Settled (swapped from Banner: the Brief card carries the first screen) · nav: banner over a bar (the emergency banner scrolls away, the bar stays; no retraction) · footer: statement · imagery: the product built (the Brief on cotton stock, the chat itself) · signature: the Brief für Anna as a pressed cotton card
+ * hero: Settled (swapped from Banner: the Überblick card carries the first screen) · nav: banner over a bar (the emergency banner scrolls away, the bar stays; no retraction) · footer: statement · imagery: the product built (the Überblick on cotton stock, the chat itself) · signature: the Überblick für Anna as a pressed cotton card
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · draw: 38ab08 · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a calm page has little to argue; it argues by what it refuses (no diagnosis) set as the one statement */
 /* Hallmark · waive 29 · no air field, still paper only · readers are patients in a hard moment on older phones; the chat must keep still */
 /* Hallmark · reworded "Onko-Lotse – Orientierung bei Krebs" to "Onko-Lotse: Orientierung bei Krebs" · 19 names the dash */
 /* Hallmark · reworded "Einverstanden – starten" to "Einverstanden und starten" · 19 names the dash */
-/* Hallmark · reworded "Bestehenden Brief fortsetzen" to "Brief fortsetzen" · 49 names the long label; data-text unchanged */
+/* Hallmark · reworded "Bestehenden Brief fortsetzen" to "Überblick fortsetzen" · 49 names the long label; the owner renamed Brief to Überblick (no confusion with an Arztbrief) */
 /* Hallmark · dropped eyebrow "Für Betroffene und Angehörige" · 54; folded into the lead sentence */
 /* Hallmark · dropped https://cdn.jsdelivr.net/npm/marked@12/marked.min.js, https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js · now served from /vendor at pinned versions, so no visitor IP reaches a CDN on a health page */
 /* Hallmark · waive 78 · /datenschutz and /impressum are Long Document pages · each heading there is a numbered clause kept verbatim, small on purpose so the legal sentence leads */
@@ -83,19 +83,19 @@ html { scroll-padding-top: calc(var(--bar-height) + var(--space-lg)); }
 .stock { position: relative; border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); text-shadow: 0 1px 0 var(--lit); }
 .stock::before { content: ""; position: absolute; inset: 0.875rem; border: var(--rule-hair) solid var(--color-card-edge); pointer-events: none; }
 
-.brief { margin: 0; min-height: 560px; padding: var(--space-2xl) var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-xl); align-content: space-between; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.5; }
-.brief-title { font: var(--display-weight) var(--text-3xl)/1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
-.brief-part { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-head) solid var(--color-ink); }
-.brief-h { font: var(--serif-small) var(--text-xl)/1.3 var(--font-display); color: var(--color-ink); }
-.brief ol { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
-.brief ol li::marker { color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.brief-line { max-width: none; }
-.brief-line b { font-weight: 400; color: var(--color-ink); }
+.overview { margin: 0; min-height: 560px; padding: var(--space-2xl) var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-xl); align-content: space-between; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.5; }
+.overview-title { font: var(--display-weight) var(--text-3xl)/1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.overview-part { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-head) solid var(--color-ink); }
+.overview-h { font: var(--serif-small) var(--text-xl)/1.3 var(--font-display); color: var(--color-ink); }
+.overview ol { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
+.overview ol li::marker { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.overview-line { max-width: none; }
+.overview-line b { font-weight: 400; color: var(--color-ink); }
 .opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .text-link:active { color: var(--color-ink-2); }
-.brief figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.overview figcaption { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- Was der Lotse ordnet ---------- */
 .moments { padding-block: var(--section-gap) var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
@@ -129,7 +129,7 @@ html { scroll-padding-top: calc(var(--bar-height) + var(--space-lg)); }
 .lotse-note { max-width: 32ch; color: var(--color-ink-2); }
 .lotse-urgent { list-style: none; margin: 0; padding: var(--space-md) 0 0; border-top: var(--rule-head) solid var(--color-ink); display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink); }
 .lotse-urgent .num { font-weight: 600; font-variant-numeric: tabular-nums; }
-.lotse-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.lotse-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
 
 .sheet { min-width: 0; }
 
@@ -154,9 +154,9 @@ html { scroll-padding-top: calc(var(--bar-height) + var(--space-lg)); }
 .msg.assistant h1 { font: var(--display-weight) var(--text-2xl)/1.15 var(--font-display); letter-spacing: var(--tracking-display); }
 .msg.assistant h2 { font: var(--serif-small) var(--text-xl)/1.25 var(--font-display); margin-top: var(--space-lg); }
 .msg.assistant h3 { font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); margin-top: var(--space-md); }
-.msg.has-brief h1 { font-size: var(--text-3xl); padding-bottom: var(--space-md); border-bottom: var(--rule-head) solid var(--color-ink); margin-top: var(--space-lg); }
-.msg.has-brief h2 { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
-.msg.has-brief h1 + h2 { padding-top: 0; border-top: 0; }
+.msg.has-overview h1 { font-size: var(--text-3xl); padding-bottom: var(--space-md); border-bottom: var(--rule-head) solid var(--color-ink); margin-top: var(--space-lg); }
+.msg.has-overview h2 { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.msg.has-overview h1 + h2 { padding-top: 0; border-top: 0; }
 .msg.assistant ol, .msg.assistant ul { padding-left: var(--space-lg); }
 .msg.assistant li + li { margin-top: var(--space-2xs); }
 .msg.assistant table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); display: block; overflow-x: auto; }
@@ -236,9 +236,9 @@ html { scroll-padding-top: calc(var(--bar-height) + var(--space-lg)); }
 @media (max-width: 40rem) {
   :root { --bar-height: 60px; }
   .bar nav a:not(.btn) { display: none; }
-  .brief { min-height: 0; padding: var(--space-xl) var(--space-lg) var(--space-lg); font-size: var(--text-md); }
-  .brief-title { font-size: var(--text-2xl); }
-  .brief-h { font-size: var(--text-lg); }
+  .overview { min-height: 0; padding: var(--space-xl) var(--space-lg) var(--space-lg); font-size: var(--text-md); }
+  .overview-title { font-size: var(--text-2xl); }
+  .overview-h { font-size: var(--text-lg); }
   .consent { padding: var(--space-xl) var(--space-lg); }
   .messages { padding: var(--space-lg); }
   .starters { padding: var(--space-lg) var(--space-lg) var(--space-md); }
@@ -249,4 +249,42 @@ html { scroll-padding-top: calc(var(--bar-height) + var(--space-lg)); }
   .composer-row .btn { grid-area: send; }
   .msg.user { max-width: 92%; }
   .lotse-actions .btn { flex: 1 1 auto; }
+}
+
+/* ---------- Überblick: Aktionen ---------- */
+button.text-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+button.text-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+button.text-link:disabled { color: var(--color-muted); text-decoration: none; cursor: not-allowed; }
+
+/* ---------- Überblick: Druckblatt (A4, auch für „Als PDF speichern“) ---------- */
+.print-sheet { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm 18mm 18mm; }
+  body.print-overview { background: none; }
+  body.print-overview > :not(.print-sheet) { display: none !important; }
+  body.print-overview .print-sheet { display: block; }
+
+  .print-doc { color: var(--color-ink); font: 10.5pt/1.5 var(--font-body); }
+  .print-head, .print-foot { display: flex; justify-content: space-between; gap: 12pt; font-size: 8.5pt; color: var(--color-muted); }
+  .print-head { padding-bottom: 6pt; margin-bottom: 14pt; border-bottom: 0.5pt solid var(--color-rule); }
+  .print-foot { margin-top: 18pt; padding-top: 6pt; border-top: 0.5pt solid var(--color-rule); }
+
+  .print-body > * + * { margin-top: 6pt; }
+  .print-body h1, .print-body h2, .print-body h3 { max-width: none; color: var(--color-ink); font-family: var(--font-display); letter-spacing: 0; break-after: avoid; }
+  .print-body h1 { font-size: 24pt; font-weight: var(--display-weight); line-height: 1.1; padding-bottom: 8pt; border-bottom: 1pt solid var(--color-ink); }
+  .print-body h2 { font-size: 13.5pt; font-weight: 400; margin-top: 14pt; padding-top: 6pt; border-top: 0.5pt solid var(--color-ink); }
+  .print-body h1 + h2 { border-top: 0; padding-top: 0; }
+  .print-body h3 { font-size: 11.5pt; font-weight: 400; margin-top: 10pt; }
+  .print-body p { max-width: none; }
+  .print-body ol, .print-body ul { padding-left: 16pt; }
+  .print-body li { break-inside: avoid; }
+  .print-body li + li { margin-top: 3pt; }
+  .print-body strong { font-weight: 600; }
+  .print-body a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule); }
+  /* Auf Papier ist ein Link nur mit sichtbarer Adresse nutzbar. */
+  .print-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: var(--color-muted); overflow-wrap: anywhere; }
+  .print-body table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .print-body th, .print-body td { padding: 3pt 6pt; border-bottom: 0.5pt solid var(--color-rule); text-align: left; vertical-align: top; }
+  .print-body blockquote { margin: 0; padding-left: 10pt; border-left: 0.5pt solid var(--color-rule); }
 }

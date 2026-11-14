@@ -47,22 +47,22 @@
           <a href="#so-gehts" class="text-link">So geht’s</a>
         </div>
       </div>
-      <figure class="brief stock" aria-label="Beispiel eines Briefs">
-        <p class="brief-title">Brief für Anna</p>
-        <div class="brief-part">
-          <p class="brief-h">Was als Nächstes</p>
+      <figure class="overview stock" aria-label="Beispiel eines Überblicks">
+        <p class="overview-title">Überblick für Anna</p>
+        <div class="overview-part">
+          <p class="overview-h">Was als Nächstes</p>
           <ol>
             <li>Ergebnis der Molekularpathologie beim Termin am 21.11. erfragen</li>
             <li>Fragen zur Tumorkonferenz mitnehmen</li>
             <li>Kliniksozialdienst wegen AHB ansprechen</li>
           </ol>
         </div>
-        <div class="brief-part">
-          <p class="brief-h">Was wir wissen</p>
-          <p class="brief-line"><b>Gesichert:</b> Befund der Gewebeprobe (Histologie)</p>
-          <p class="brief-line"><b>Ausstehend:</b> Ergebnis der Molekularpathologie</p>
+        <div class="overview-part">
+          <p class="overview-h">Was wir wissen</p>
+          <p class="overview-line"><b>Gesichert:</b> Befund der Gewebeprobe (Histologie)</p>
+          <p class="overview-line"><b>Ausstehend:</b> Ergebnis der Molekularpathologie</p>
         </div>
-        <figcaption>Ein Beispiel. Ihr Brief entsteht im Gespräch.</figcaption>
+        <figcaption>Ein Beispiel. Ihr Überblick entsteht im Gespräch.</figcaption>
       </figure>
     </div>
   </section>
@@ -76,7 +76,7 @@
       <ol class="rows">
         <li>
           <h3>Ein Dokument statt Zettelchaos</h3>
-          <p>Aus Befunden, Arztbriefen und Ihren Notizen entsteht ein „Brief“ mit Kontakten, Befundlage, nächsten Schritten und Verlauf.</p>
+          <p>Aus Befunden, Arztbriefen und Ihren Notizen entsteht ein Überblick mit Kontakten, Befundlage, nächsten Schritten und Verlauf, zum Ausdrucken oder als PDF.</p>
         </li>
         <li>
           <h3>Verständlich erklärt</h3>
@@ -110,8 +110,8 @@
           <dd>Bis zu 5 Dateien pro Nachricht, jede bis 10&nbsp;MB.</dd>
         </div>
         <div>
-          <dt>Den Brief vom letzten Mal</dt>
-          <dd>Herunterladen, beim nächsten Besuch wieder einfügen.</dd>
+          <dt>Den Überblick vom letzten Mal</dt>
+          <dd>Als PDF gespeichert, beim nächsten Besuch einfach hochladen.</dd>
         </div>
       </dl>
     </div>
@@ -121,22 +121,23 @@
     <div class="container lotse-inner">
       <div class="lotse-side">
         <h2 id="lotse-head">Onko-Lotse</h2>
-        <p class="lotse-note">Der Verlauf bleibt nur in diesem Browser-Tab. Beim Neuladen ist er weg, deshalb den Brief herunterladen.</p>
+        <p class="lotse-note">Der Verlauf bleibt nur in diesem Browser-Tab. Beim Neuladen ist er weg. Speichern Sie den Überblick deshalb als PDF: „Überblick drucken“, dann im Druckfenster „Als PDF speichern“.</p>
         <ul class="lotse-urgent" aria-label="Im Notfall">
           <li>Im Notfall: <b class="num">112</b></li>
           <li>Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst <b class="num">116&nbsp;117</b></li>
           <li>Unter Chemotherapie bei Fieber: sofort das Behandlungsteam anrufen.</li>
         </ul>
         <div id="lotseActions" class="lotse-actions" hidden>
-          <button id="downloadBtn" type="button" class="btn btn--quiet" disabled>Brief herunterladen</button>
+          <button id="printBtn" type="button" class="btn" disabled>Überblick drucken</button>
           <button id="resetBtn" type="button" class="btn btn--quiet" disabled>Neu beginnen</button>
+          <button id="downloadBtn" type="button" class="text-link" disabled>Als Text speichern</button>
         </div>
       </div>
 
       <div class="sheet stock">
         <div id="consent" class="consent">
           <h3>Bevor es losgeht</h3>
-          <p>Ihre Eingaben und hochgeladenen Unterlagen werden zur Beantwortung an die KI-Schnittstelle von Anthropic übertragen und dort verarbeitet. Auf diesem Server wird nichts gespeichert. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+          <p>Ihre Eingaben und hochgeladenen Unterlagen werden zur Beantwortung an die KI-Schnittstelle von <span class="provider-name">Anthropic</span> übertragen und dort verarbeitet. Auf diesem Server wird nichts gespeichert. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
           <label class="check"><input type="checkbox" id="consentBox"> <span>Ich willige ausdrücklich ein, dass meine Angaben, auch Gesundheitsdaten, dafür verarbeitet werden (Art. 9 Abs. 2 lit. a DSGVO). Mir ist klar, dass der Onko-Lotse keine ärztliche Beratung ersetzt.</span></label>
           <div id="accessWrap" class="access" hidden>
             <label for="accessCode">Zugangscode</label>
@@ -151,7 +152,7 @@
             <button type="button" data-text="Ich bin selbst erkrankt und möchte meine Situation ordnen.">Ich bin selbst betroffen</button>
             <button type="button" data-text="Ich begleite eine Angehörige / einen Angehörigen mit Krebs und möchte helfen, den Überblick zu behalten.">Ich bin Angehörige:r</button>
             <button type="button" data-text="Ich habe einen Befund bekommen und verstehe ihn nicht. Kannst du ihn mir erklären?">Befund erklären lassen</button>
-            <button type="button" data-text="Ich habe schon einen Brief und möchte ihn aktualisieren. Ich füge ihn gleich ein.">Brief fortsetzen</button>
+            <button type="button" data-text="Ich habe schon einen Überblick und möchte ihn aktualisieren. Ich lade ihn gleich als PDF hoch.">Überblick fortsetzen</button>
           </div>
           <form id="composer" class="composer">
             <div id="attachList" class="attach-list"></div>
@@ -189,5 +190,7 @@
     </div>
   </div>
 </footer>
+
+<div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 </body>
 </html>
