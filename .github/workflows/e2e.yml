@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  packages: read # @gecko2ai/gecko-dev-automation liegt in GitHub Packages
 
 jobs:
   e2e:
@@ -21,11 +20,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: '@gecko2ai'
-      - run: npm ci
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # @gecko2ai/gecko-dev-automation (Planungswerkzeuge) liegt in den GitHub Packages einer
+      # anderen Organisation und ist für die Tests nicht nötig. Alle übrigen Versionen kommen aus dem Lockfile.
+      - run: npm pkg delete 'devDependencies.@gecko2ai/gecko-dev-automation'
+      - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       # Läuft gegen einen Nachbau der Anthropic-API: kein API-Key, keine Kosten.
       - run: npm run test:e2e
