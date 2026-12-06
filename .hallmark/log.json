@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "shape": "Workbench",
+  "theme": "atelier",
+  "axes": {
+   "genre": "editorial"
+  },
+  "hero": "Settled",
+  "nav": "banner over a bar",
+  "footer": "statement",
+  "imagery": "the product built",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "onko-lotse-atelier-brief-card",
+  "sections": [
+   "Hero (Brief card)",
+   "Rows (Was der Lotse ordnet)",
+   "Statement (Grenzen)",
+   "Definition list (Was Sie mitbringen)",
+   "Workbench (Einwilligung und Chat)",
+   "Footer statement"
+  ],
+  "signature": "Brief für Anna as a pressed cotton card",
+  "waived": [
+   "29",
+   "77",
+   "78"
+  ],
+  "prompt": "redesign public/ Onko-Lotse",
+  "date": "2026-11-14"
+ }
+]

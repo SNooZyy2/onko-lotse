@@ -1,0 +1,35 @@
+name: E2E
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**']
+  pull_request:
+    paths-ignore: ['docs/**']
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # @gecko2ai/gecko-dev-automation (Planungswerkzeuge) liegt in den GitHub Packages einer
+      # anderen Organisation und ist für die Tests nicht nötig. Alle übrigen Versionen kommen aus dem Lockfile.
+      - run: npm pkg delete 'devDependencies.@gecko2ai/gecko-dev-automation'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      # Läuft gegen einen Nachbau der Anthropic-API: kein API-Key, keine Kosten.
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7

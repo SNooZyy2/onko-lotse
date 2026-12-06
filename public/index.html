@@ -3,108 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onko-Lotse – Orientierung bei Krebs</title>
-<meta name="description" content="Der Onko-Lotse hilft Betroffenen und Angehörigen, Befunde zu verstehen, Termine vorzubereiten und die nächsten Schritte zu ordnen – mit deutschen Fachquellen.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232f6f62'/><path d='M16 7l3 9-3 9-3-9z' fill='%23f6efe4'/></svg>">
+<title>Onko-Lotse: Orientierung bei Krebs</title>
+<meta name="description" content="Der Onko-Lotse hilft Betroffenen und Angehörigen, Befunde zu verstehen, Termine vorzubereiten und die nächsten Schritte zu ordnen, mit deutschen Fachquellen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232a2118'/><path d='M16 7l3 9-3 9-3-9z' fill='%23f1ece4'/></svg>">
+<link rel="preload" href="/fonts/sentient-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+<script src="/vendor/marked.min.js" defer></script>
+<script src="/vendor/purify.min.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>Onko-Lotse</a>
-    <nav><a href="#so-gehts">So geht's</a><a href="#lotse" class="btn btn-small">Jetzt starten</a></nav>
+<aside class="urgent" aria-label="Im Notfall">
+  <div class="container urgent-inner">
+    <p>Im Notfall: <b class="num">112</b></p>
+    <p>Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst <b class="num">116&nbsp;117</b></p>
+    <p>Unter Chemotherapie bei Fieber: sofort das Behandlungsteam anrufen.</p>
+  </div>
+</aside>
+
+<header class="bar">
+  <div class="container bar-inner">
+    <a class="wordmark" href="/" aria-label="Onko-Lotse, zur Startseite">
+      <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 7l3 9-3 9-3-9z"/></svg>
+      <span>Onko-Lotse</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#so-gehts">So geht’s</a>
+      <a href="#lotse" class="btn btn--small">Jetzt starten</a>
+    </nav>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="wrap hero-inner">
-      <div>
-        <p class="eyebrow">Für Betroffene und Angehörige</p>
+    <div class="container opening-grid">
+      <div class="opening-copy">
         <h1>Bei Krebs den Überblick behalten.</h1>
-        <p class="lead">Der Onko-Lotse ordnet Befunde und Arztbriefe, erklärt Fachbegriffe in einfacher Sprache und bereitet die nächsten Schritte und Fragen für den Termin vor. Er stützt sich auf deutsche Fachquellen wie Leitlinien und den Krebsinformationsdienst.</p>
-        <a href="#lotse" class="btn">Gespräch beginnen</a>
+        <p class="lead">Für Betroffene und Angehörige: Befunde ordnen, Fachbegriffe verstehen, den nächsten Termin vorbereiten.</p>
+        <div class="opening-actions">
+          <a href="#lotse" class="btn">Gespräch beginnen</a>
+          <a href="#so-gehts" class="text-link">So geht’s</a>
+        </div>
       </div>
-      <aside class="brief-preview" aria-label="Beispiel eines Briefs">
-        <p class="bp-title">Brief für Anna</p>
-        <p class="bp-h">Was als Nächstes</p>
-        <ol><li>Ergebnis der Molekularpathologie beim Termin am 21.11. erfragen</li><li>Fragen zur Tumorkonferenz mitnehmen</li><li>Kliniksozialdienst wegen AHB ansprechen</li></ol>
-        <p class="bp-h">Was wir wissen</p>
-        <p class="bp-line"><b>Gesichert:</b> …</p>
-        <p class="bp-line"><b>Ausstehend:</b> …</p>
-      </aside>
+      <figure class="overview stock" aria-label="Beispiel eines Überblicks">
+        <p class="overview-title">Überblick für Anna</p>
+        <div class="overview-part">
+          <p class="overview-h">Was als Nächstes</p>
+          <ol>
+            <li>Ergebnis der Molekularpathologie beim Termin am 21.11. erfragen</li>
+            <li>Fragen zur Tumorkonferenz mitnehmen</li>
+            <li>Kliniksozialdienst wegen AHB ansprechen</li>
+          </ol>
+        </div>
+        <div class="overview-part">
+          <p class="overview-h">Was wir wissen</p>
+          <p class="overview-line"><b>Gesichert:</b> Befund der Gewebeprobe (Histologie)</p>
+          <p class="overview-line"><b>Ausstehend:</b> Ergebnis der Molekularpathologie</p>
+        </div>
+        <figcaption>Ein Beispiel. Ihr Überblick entsteht im Gespräch.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="so-gehts" class="wrap features">
-    <div class="feature"><h3>Ein Dokument statt Zettelchaos</h3><p>Aus Befunden, Arztbriefen und Ihren Notizen entsteht ein „Brief“ mit Kontakten, Befundlage, nächsten Schritten und Verlauf.</p></div>
-    <div class="feature"><h3>Verständlich erklärt</h3><p>Begriffe wie TNM, R0 oder ECOG werden bezogen auf die eigenen Befunde erklärt. Was gesichert ist, wird von dem getrennt, was noch offen ist.</p></div>
-    <div class="feature"><h3>Studien &amp; Unterstützung</h3><p>Hinweise auf passende Studien (ClinicalTrials.gov, DRKS), Zweitmeinung, Krebsberatungsstellen sowie Themen wie Krankengeld und Reha.</p></div>
+  <section id="so-gehts" class="moments">
+    <div class="container">
+      <div class="head-split">
+        <h2>Was der Lotse für Sie ordnet</h2>
+        <p class="lead">Er stützt sich auf deutsche Fachquellen wie Leitlinien und den Krebsinformationsdienst.</p>
+      </div>
+      <ol class="rows">
+        <li>
+          <h3>Ein Dokument statt Zettelchaos</h3>
+          <p>Aus Befunden, Arztbriefen und Ihren Notizen entsteht ein Überblick mit Kontakten, Befundlage, nächsten Schritten und Verlauf, zum Ausdrucken oder als PDF.</p>
+        </li>
+        <li>
+          <h3>Verständlich erklärt</h3>
+          <p>Begriffe wie TNM, R0 oder ECOG werden bezogen auf die eigenen Befunde erklärt. Was gesichert ist, wird von dem getrennt, was noch offen ist.</p>
+        </li>
+        <li>
+          <h3>Studien &amp; Unterstützung</h3>
+          <p>Hinweise auf passende Studien (ClinicalTrials.gov, DRKS), Zweitmeinung, Krebsberatungsstellen sowie Themen wie Krankengeld und Reha.</p>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <section class="wrap notice" role="note">
-    <strong>Wichtig:</strong> Der Onko-Lotse stellt keine Diagnosen, wählt keine Therapie und ersetzt nicht das Behandlungsteam. Er hilft beim Verstehen und Vorbereiten.
-    <span class="emergency">Im Notfall: <b>112</b> · Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst <b>116 117</b> · Unter Chemotherapie bei Fieber: sofort das Behandlungsteam anrufen.</span>
+  <section class="limits">
+    <div class="container limits-inner">
+      <h2 class="statement">Der Onko-Lotse stellt keine Diagnosen, wählt keine Therapie und ersetzt nicht das Behandlungsteam.</h2>
+      <p class="lead">Er hilft beim Verstehen und Vorbereiten.</p>
+    </div>
   </section>
 
-  <section id="lotse" class="wrap chat-section">
-    <div class="chat-card">
-      <div class="chat-head">
+  <section class="needs" aria-labelledby="needs-head">
+    <div class="container needs-inner">
+      <h2 id="needs-head">Was Sie mitbringen</h2>
+      <dl class="needs-list">
         <div>
-          <h2>Onko-Lotse</h2>
-          <p class="muted">Der Verlauf bleibt nur in diesem Browser-Tab. Beim Neuladen ist er weg, deshalb den Brief herunterladen.</p>
+          <dt>Einen Vornamen</dt>
+          <dd>Namen und Versichertennummern brauchen Sie nicht.</dd>
         </div>
-        <div class="chat-actions">
-          <button id="downloadBtn" class="btn btn-ghost" disabled>Brief herunterladen</button>
-          <button id="resetBtn" class="btn btn-ghost" disabled>Neu beginnen</button>
+        <div>
+          <dt>Befunde als PDF oder Foto</dt>
+          <dd>Bis zu 5 Dateien pro Nachricht, jede bis 10&nbsp;MB.</dd>
+        </div>
+        <div>
+          <dt>Den Überblick vom letzten Mal</dt>
+          <dd>Als PDF gespeichert, beim nächsten Besuch einfach hochladen.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="lotse" class="lotse" aria-labelledby="lotse-head">
+    <div class="container lotse-inner">
+      <div class="lotse-side">
+        <h2 id="lotse-head">Onko-Lotse</h2>
+        <p class="lotse-note">Der Verlauf bleibt nur in diesem Browser-Tab. Beim Neuladen ist er weg. Speichern Sie den Überblick deshalb als PDF: „Überblick drucken“, dann im Druckfenster „Als PDF speichern“.</p>
+        <ul class="lotse-urgent" aria-label="Im Notfall">
+          <li>Im Notfall: <b class="num">112</b></li>
+          <li>Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst <b class="num">116&nbsp;117</b></li>
+          <li>Unter Chemotherapie bei Fieber: sofort das Behandlungsteam anrufen.</li>
+        </ul>
+        <div id="lotseActions" class="lotse-actions" hidden>
+          <button id="printBtn" type="button" class="btn" disabled>Überblick drucken</button>
+          <button id="resetBtn" type="button" class="btn btn--quiet" disabled>Neu beginnen</button>
+          <button id="downloadBtn" type="button" class="text-link" disabled>Als Text speichern</button>
         </div>
       </div>
 
-      <div id="consent" class="consent">
-        <h3>Bevor es losgeht</h3>
-        <p>Ihre Eingaben und hochgeladenen Unterlagen werden zur Beantwortung an die KI-Schnittstelle von Anthropic übertragen und dort verarbeitet. Auf diesem Server wird nichts gespeichert. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
-        <label class="check"><input type="checkbox" id="consentBox"> Ich willige ausdrücklich ein, dass meine Angaben, auch Gesundheitsdaten, dafür verarbeitet werden (Art. 9 Abs. 2 lit. a DSGVO). Mir ist klar, dass der Onko-Lotse keine ärztliche Beratung ersetzt.</label>
-        <div id="accessWrap" class="access" hidden>
-          <label for="accessCode">Zugangscode</label>
-          <input id="accessCode" type="password" autocomplete="off">
-        </div>
-        <button id="consentBtn" class="btn" disabled>Einverstanden – starten</button>
-      </div>
-
-      <div id="chat" class="chat" hidden>
-        <div id="messages" class="messages" aria-live="polite"></div>
-        <div id="starters" class="starters">
-          <button data-text="Ich bin selbst erkrankt und möchte meine Situation ordnen.">Ich bin selbst betroffen</button>
-          <button data-text="Ich begleite eine Angehörige / einen Angehörigen mit Krebs und möchte helfen, den Überblick zu behalten.">Ich bin Angehörige:r</button>
-          <button data-text="Ich habe einen Befund bekommen und verstehe ihn nicht. Kannst du ihn mir erklären?">Befund erklären lassen</button>
-          <button data-text="Ich habe schon einen Brief und möchte ihn aktualisieren. Ich füge ihn gleich ein.">Bestehenden Brief fortsetzen</button>
-        </div>
-        <form id="composer" class="composer">
-          <div id="attachList" class="attach-list"></div>
-          <div class="composer-row">
-            <label class="attach-btn" title="Befund anhängen (PDF oder Foto)">
-              <input id="fileInput" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" multiple hidden>
-              <span aria-hidden="true">📎</span><span class="sr">Datei anhängen</span>
-            </label>
-            <textarea id="input" rows="2" placeholder="Was beschäftigt Sie gerade? Sie können auch Befunde als PDF oder Foto anhängen." required></textarea>
-            <button id="sendBtn" class="btn" type="submit">Senden</button>
+      <div class="sheet stock">
+        <div id="consent" class="consent">
+          <h3>Bevor es losgeht</h3>
+          <p>Ihre Eingaben und hochgeladenen Unterlagen werden zur Beantwortung an die KI-Schnittstelle von <span class="provider-name">Anthropic</span> übertragen und dort verarbeitet. Auf diesem Server wird nichts gespeichert. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+          <label class="check"><input type="checkbox" id="consentBox"> <span>Ich willige ausdrücklich ein, dass meine Angaben, auch Gesundheitsdaten, dafür verarbeitet werden (Art. 9 Abs. 2 lit. a DSGVO). Mir ist klar, dass der Onko-Lotse keine ärztliche Beratung ersetzt.</span></label>
+          <div id="accessWrap" class="access" hidden>
+            <label for="accessCode">Zugangscode</label>
+            <input id="accessCode" class="field" type="password" autocomplete="off">
           </div>
-          <p class="hint">Tipp: Namen und Versichertennummern brauchen Sie nicht. Ein Vorname reicht.</p>
-        </form>
+          <button id="consentBtn" type="button" class="btn" disabled>Einverstanden und starten</button>
+        </div>
+
+        <div id="chat" class="chat" hidden>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="starters" class="starters">
+            <button type="button" data-text="Ich bin selbst erkrankt und möchte meine Situation ordnen.">Ich bin selbst betroffen</button>
+            <button type="button" data-text="Ich begleite eine Angehörige / einen Angehörigen mit Krebs und möchte helfen, den Überblick zu behalten.">Ich bin Angehörige:r</button>
+            <button type="button" data-text="Ich habe einen Befund bekommen und verstehe ihn nicht. Kannst du ihn mir erklären?">Befund erklären lassen</button>
+            <button type="button" data-text="Ich habe schon einen Überblick und möchte ihn aktualisieren. Ich lade ihn gleich als PDF hoch.">Überblick fortsetzen</button>
+          </div>
+          <form id="composer" class="composer">
+            <div id="attachList" class="attach-list"></div>
+            <p id="composerNote" class="composer-note" role="alert" hidden></p>
+            <div class="composer-row">
+              <label class="attach-btn" title="Befund anhängen (PDF oder Foto)">
+                <input id="fileInput" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" multiple>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>
+                <span class="visually-hidden">Datei anhängen</span>
+              </label>
+              <label for="input" class="visually-hidden">Ihre Nachricht</label>
+              <textarea id="input" class="field" rows="2" placeholder="Was beschäftigt Sie gerade? Sie können auch Befunde als PDF oder Foto anhängen." required></textarea>
+              <button id="sendBtn" class="btn" type="submit">Senden</button>
+            </div>
+            <p class="hint">Tipp: Namen und Versichertennummern brauchen Sie nicht. Ein Vorname reicht.</p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <span>Onko-Lotse · Quellen: Krebsinformationsdienst, Leitlinienprogramm Onkologie, Onkopedia, EMA, G-BA, ClinicalTrials.gov, DRKS u. a.</span>
-    <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
+  <div class="container foot-inner">
+    <p class="foot-statement">Quellen: Krebsinformationsdienst, Leitlinienprogramm Onkologie, Onkopedia, EMA, G-BA, ClinicalTrials.gov, DRKS u.&nbsp;a.</p>
+    <div class="foot-row">
+      <a class="wordmark" href="/" aria-label="Onko-Lotse, zur Startseite">
+        <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 7l3 9-3 9-3-9z"/></svg>
+        <span>Onko-Lotse</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
+
+<div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 </body>
 </html>

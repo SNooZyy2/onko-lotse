@@ -2,12 +2,21 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datenschutz – Onko-Lotse</title>
+<title>Datenschutz: Onko-Lotse</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232a2118'/><path d='M16 7l3 9-3 9-3-9z' fill='%23f1ece4'/></svg>">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap top-inner"><a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>Onko-Lotse</a></div></header>
-<main class="wrap legal">
+<header class="bar">
+  <div class="container bar-inner">
+    <a class="wordmark" href="/" aria-label="Onko-Lotse, zur Startseite">
+      <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 7l3 9-3 9-3-9z"/></svg>
+      <span>Onko-Lotse</span>
+    </a>
+  </div>
+</header>
+<main class="legal">
+<div class="container legal-inner">
 <h1>Datenschutzerklärung</h1>
 <p class="todo">Vorlage: Vor Veröffentlichung von einer fachkundigen Person prüfen und ergänzen lassen.</p>
 
@@ -24,17 +33,33 @@
 <p>Auf unserem Server werden Gesprächsinhalte nicht gespeichert und nicht protokolliert. Der Gesprächsverlauf liegt nur im Arbeitsspeicher Ihres Browser-Tabs und wird beim Schließen oder Neuladen gelöscht. Zur Missbrauchsabwehr wird Ihre IP-Adresse kurzzeitig für eine Anfragenbegrenzung im Arbeitsspeicher gehalten.</p>
 
 <h2>5. Empfänger: Anthropic</h2>
+<p class="todo">[Bei Betrieb über OpenRouter (OPENROUTER_API_KEY gesetzt) ist OpenRouter, Inc. (USA) zusätzlicher Empfänger und leitet an den Anbieter des konfigurierten KI-Modells weiter (Standard: z-ai/glm-5.3-flash; bei Claude-Modellen z. B. Google Vertex AI, Amazon Bedrock oder Azure). Die Einwilligung auf der Startseite nennt OpenRouter und die Modell-ID. Abschnitt entsprechend anpassen: Empfänger, Unterauftragsverarbeiter, Region, Drittlandübermittlung.]</p>
 <p>Zur Erzeugung der Antworten werden Ihre Eingaben an die KI-Schnittstelle der Anthropic, PBC (USA) bzw. deren europäische Gesellschaft übertragen. <span class="todo">[Vertrag zur Auftragsverarbeitung / DPA, Grundlage der Drittlandübermittlung (z. B. EU-US Data Privacy Framework / Standardvertragsklauseln) und Aufbewahrungsfristen bei Anthropic gemäß aktuellem Stand eintragen.]</span></p>
 <p>Für Recherchen nutzt der Dienst eine Websuche, die auf ausgewählte Fachquellen beschränkt ist. Dabei werden keine Namen oder Identifikationsnummern übermittelt.</p>
 
 <h2>6. Hosting</h2>
 <p><span class="todo">[Hosting-Anbieter, Standort, Server-Logfiles]</span></p>
 
-<h2>7. Externe Skripte</h2>
-<p>Zur Darstellung von Text werden die Bibliotheken „marked“ und „DOMPurify“ über jsDelivr geladen. Dabei wird Ihre IP-Adresse an jsDelivr übermittelt. <span class="todo">[Alternativ Dateien selbst hosten und diesen Absatz entfernen.]</span></p>
+<h2>7. Schriften und Skripte</h2>
+<p>Schriften und Skripte (darunter die Bibliotheken „marked“ und „DOMPurify“) werden von diesem Server ausgeliefert. Es werden keine Inhalte von Drittanbietern nachgeladen.</p>
 
 <h2>8. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</p>
+</div>
 </main>
+<footer class="foot">
+  <div class="container foot-inner">
+    <div class="foot-row">
+      <a class="wordmark" href="/" aria-label="Onko-Lotse, zur Startseite">
+        <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 7l3 9-3 9-3-9z"/></svg>
+        <span>Onko-Lotse</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

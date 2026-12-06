@@ -1,0 +1,28 @@
+# Nur ausliefern, was der Server zur Laufzeit braucht.
+# Geheimnisse gehören nie ins Image; sie kommen zur Laufzeit per --env-file.
+.env
+.env.*
+!.env.example
+
+# Abhängigkeiten installiert der Build selbst aus package-lock.json.
+node_modules
+npm-debug.log*
+
+# Entwicklung, Planung und Werkzeuge
+.git
+.gitignore
+.claude
+.hallmark
+.playwright-cli
+docs
+CLAUDE.md
+README.md
+Dockerfile
+.dockerignore
+.worktreeinclude
+
+# Tests
+tests
+test-results
+playwright-report
+eval
