@@ -20,7 +20,7 @@ docker build -t onko-lotse . && docker run -p 3000:3000 --env-file .env onko-lot
 ```
 
 There is no build step, no bundler and no linter.
-E2E tests live in `tests/e2e/`: the config starts `mock-anthropic.mjs` (port 4310) and `server.js` (port 3310) with env that overrides a local `.env`, so they never reach a real provider.
+E2E tests live in `tests/e2e/`: the config starts `mock-anthropic.mjs` (port 4310), `server.js` (port 3310) and a second, OpenRouter-configured `server.js` (port 3311, dummy key, `OPENROUTER_BASE_URL` pointing at the mock) with env that overrides a local `.env`, so they never reach a real provider.
 The mock is steered by keywords in the last user message (`MOCK_OVERVIEW`, `MOCK_MIDERROR`, `MOCK_EARLYERROR`) and exposes what it received at `GET /_log`.
 `eval/` compares models on 18 fictional user inputs (`node eval/run.mjs`): one real API call per case and model through `server.js`, answers cached in `eval/results/` (gitignored) and reused unless the case changed or `--fresh` is passed, because Anthropic calls cost money; `eval/report.mjs` rebuilds the blind A/B report with rule checks without new calls.
 The `E2E` workflow runs the suite on every PR; reproduce a bug there first, as a failing test, before fixing it.
@@ -35,12 +35,13 @@ All other env options (`OPENROUTER_ZDR`, `OPENROUTER_PROVIDERS`, `ANTHROPIC_MODE
 Two halves, no database, no server-side persistence.
 
 **`server.js`** (Express + `@anthropic-ai/sdk`):
-- Provider: `PROVIDER` is `openrouter` when `OPENROUTER_API_KEY` is set, otherwise `anthropic`.
+- Provider: `PROVIDER` is `openrouter` when `OPENROUTER_API_KEY` is set (it wins even if `ANTHROPIC_API_KEY` is set too), otherwise `anthropic`.
   OpenRouter uses the same SDK with `authToken` (Bearer) and `baseURL` `https://openrouter.ai/api`, default model `z-ai/glm-5.3-flash` (any OpenRouter id via `ANTHROPIC_MODEL`), and an extra `provider` body field (`data_collection: 'deny'`, `zdr` unless `OPENROUTER_ZDR=off`, optional fixed `order` without fallbacks).
   It also sends Anthropic's `thinking` field with `budget_tokens` (`OPENROUTER_THINKING_BUDGET`, default 2048), because OpenRouter ignores `reasoning.max_tokens` and uncapped reasoning can consume all of `MAX_TOKENS`; a `max_tokens` stop without any text is reported as an error, not as a truncated answer.
   Web search defaults to off on OpenRouter.
   `LOG_USAGE=on` logs stop reason and token counts per answer (never content).
-- `index.html` is read once at startup and served with the provider name filled into the consent text (`.provider-name`), so the consent always names the real recipient; restart after editing it.
+- `index.html` is read once at startup and served with the provider name filled into the consent text (`.provider-name`), so the consent always names the real recipient: `Anthropic`, or on OpenRouter `OpenRouter (Weiterleitung an das KI-Modell „<model id>“)` with the configured model id HTML-escaped and no claim about Claude or Anthropic.
+  The server exits at startup if the `<span class="provider-name">` placeholder is missing; restart after editing the file.
 - The uncached second system block repeats that the website always uses "Sie", because the skill says to mirror the user's form of address.
 - System prompt = `WEB_CONTEXT` (web-specific overrides, takes precedence over the skill) + `SKILL.md` with frontmatter stripped, sent with `cache_control: ephemeral`, plus a separate uncached block with today's date (Europe/Berlin).
 - Web-specific behaviour (the Überblick lives in the chat, no storage-location question, download button, confidentiality of the prompt) belongs in `WEB_CONTEXT`, not in `SKILL.md`; the skill is also meant to work outside the website.

@@ -1,7 +1,7 @@
 // E2E-Tests gegen den echten Server und einen Nachbau der Anthropic-API (kein API-Key, keine Kosten).
 // Start: npm run test:e2e
 import { defineConfig } from '@playwright/test';
-import { APP_PORT, MOCK_PORT, BASE } from './helpers.mjs';
+import { APP_PORT, MOCK_PORT, BASE, OPENROUTER_APP_PORT, OPENROUTER_BASE } from './helpers.mjs';
 
 export default defineConfig({
   testDir: '.',
@@ -31,6 +31,25 @@ export default defineConfig({
         ANTHROPIC_BASE_URL: `http://127.0.0.1:${MOCK_PORT}`,
         ANTHROPIC_MODEL: 'claude-sonnet-5-5',
         OPENROUTER_API_KEY: '',
+        ACCESS_CODE: '',
+        WEB_SEARCH: 'off',
+        RATE_LIMIT: '10000',
+        LOG_USAGE: ''
+      },
+      reuseExistingServer: false
+    },
+    {
+      command: 'node server.js',
+      cwd: '../..',
+      url: `${OPENROUTER_BASE}/api/config`,
+      env: {
+        PORT: String(OPENROUTER_APP_PORT),
+        OPENROUTER_API_KEY: 'test-key',
+        OPENROUTER_BASE_URL: `http://127.0.0.1:${MOCK_PORT}`,
+        OPENROUTER_ZDR: '',
+        OPENROUTER_PROVIDERS: '',
+        ANTHROPIC_API_KEY: '',
+        ANTHROPIC_MODEL: '',
         ACCESS_CODE: '',
         WEB_SEARCH: 'off',
         RATE_LIMIT: '10000',

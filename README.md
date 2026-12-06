@@ -60,7 +60,8 @@ Mit ZDR routet OpenRouter nur an Anbieter ohne Datenspeicherung (bei Claude-Mode
 Mit `OPENROUTER_PROVIDERS=mistral,nebius/fp4` lassen sich Anbieter fest vorgeben, ohne Fallback (hier zwei europäische Anbieter, die GLM 5.3 Flash laut OpenRouter anbieten; die Namen müssen zum gewählten Modell passen).
 Das Nachdenken des Modells ist über `OPENROUTER_THINKING_BUDGET` auf 2048 Tokens je Antwort begrenzt; ohne Grenze verbrauchte GLM 5.3 Flash im Test bis zu 6337 Tokens und lief vor der eigentlichen Antwort ins Limit.
 Die Websuche ist über OpenRouter standardmäßig aus, weil ZDR bei OpenRouter nicht für Werkzeuge gilt und nicht jeder Endpunkt das Anthropic-Werkzeug anbietet.
-Die Einwilligung auf der Startseite nennt automatisch OpenRouter als Empfänger; die Datenschutzerklärung muss von Hand angepasst werden.
+Die Einwilligung auf der Startseite nennt dann automatisch OpenRouter und die tatsächlich konfigurierte Modell-ID als Empfänger (z. B. `OpenRouter (Weiterleitung an das KI-Modell „z-ai/glm-5.3-flash“)`); die Datenschutzerklärung muss von Hand angepasst werden.
+Sind beide Schlüssel gesetzt, gewinnt OpenRouter.
 
 ## Skill anpassen
 

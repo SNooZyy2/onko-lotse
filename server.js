@@ -196,11 +196,17 @@ app.use((req, res, next) => {
 });
 // Die Einwilligung muss den tatsächlichen Empfänger nennen. Deshalb wird die Startseite
 // serverseitig mit dem Anbieter befüllt, bevor das Static-Middleware sie ausliefern könnte.
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const PROVIDER_LABEL = PROVIDER === 'openrouter'
-  ? 'OpenRouter (Weiterleitung an die Claude-Modelle von Anthropic)'
+  ? `OpenRouter (Weiterleitung an das KI-Modell „${MODEL}“)`
   : 'Anthropic';
-const indexHtml = readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
-  .replace('<span class="provider-name">Anthropic</span>', `<span class="provider-name">${PROVIDER_LABEL}</span>`);
+const PROVIDER_SPAN = /(<span class="provider-name">)[^<]*(<\/span>)/;
+const indexTemplate = readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+if (!PROVIDER_SPAN.test(indexTemplate)) {
+  console.error('Fehlt: Platzhalter <span class="provider-name">…</span> in public/index.html. Ohne ihn kann die Einwilligung den Empfänger der Daten nicht nennen.');
+  process.exit(1);
+}
+const indexHtml = indexTemplate.replace(PROVIDER_SPAN, (match, open, close) => `${open}${escapeHtml(PROVIDER_LABEL)}${close}`);
 app.get(['/', '/index.html', '/index'], (req, res) => res.type('html').send(indexHtml));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 

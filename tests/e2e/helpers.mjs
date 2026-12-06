@@ -4,6 +4,8 @@ import { expect } from '@playwright/test';
 export const APP_PORT = Number(process.env.E2E_APP_PORT || 3310);
 export const MOCK_PORT = Number(process.env.E2E_MOCK_PORT || 4310);
 export const BASE = `http://127.0.0.1:${APP_PORT}`;
+export const OPENROUTER_APP_PORT = Number(process.env.E2E_OPENROUTER_APP_PORT || 3311);
+export const OPENROUTER_BASE = `http://127.0.0.1:${OPENROUTER_APP_PORT}`;
 
 // Einwilligung geben und den Chat öffnen.
 export async function start(page) {
