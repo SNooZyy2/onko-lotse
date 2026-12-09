@@ -32,6 +32,5 @@ Regenerate with `npm run plan:status`; never hand-edit between the markers.
 | Lead | Parked | Cites | Source |
 |---|---|---|---|
 | [Barrierefreiheit der neuen Oberfläche ist nicht automatisch geprüft](./barrierefreiheit-ungeprueft.md) | 2026-12-06 | 2 | Beobachtung beim Planen nach PR 1 |
-| [Planungswerkzeug im Repo ist älter als das installierte Plugin](./planungswerkzeug-veraltet.md) | 2026-12-06 | 3 | Ausgabe von npm run plan:doctor am 2026-12-06 |
 | [Skill nennt WebFetch, die Webseite bietet nur die Websuche](./skill-nennt-webfetch.md) | 2026-12-06 | 2 | PR 1, Abschnitt Offen |
 <!-- INBOX:END -->
